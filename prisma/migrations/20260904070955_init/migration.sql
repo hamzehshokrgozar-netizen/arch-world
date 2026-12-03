@@ -1,3 +1,6 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
 -- CreateEnum
 CREATE TYPE "UserRole" AS ENUM ('PARTICIPANT', 'ORGANIZER', 'JURY', 'ADMIN');
 
@@ -5,10 +8,22 @@ CREATE TYPE "UserRole" AS ENUM ('PARTICIPANT', 'ORGANIZER', 'JURY', 'ADMIN');
 CREATE TYPE "UserStatus" AS ENUM ('ACTIVE', 'PENDING', 'SUSPENDED', 'DELETED');
 
 -- CreateEnum
+CREATE TYPE "ProfessionalRole" AS ENUM ('ARCHITECT', 'URBAN_DESIGNER', 'URBAN_PLANNER', 'LANDSCAPE_ARCHITECT', 'INTERIOR_DESIGNER', 'STRUCTURAL_ENGINEER', 'BIM_SPECIALIST', 'RESEARCHER', 'ACADEMIC', 'DEVELOPER', 'ENGINEER', 'PHOTOGRAPHER', 'JOURNALIST', 'DESIGNER', 'STUDENT', 'ORGANIZER', 'JURY', 'OTHER');
+
+-- CreateEnum
 CREATE TYPE "OrganizationType" AS ENUM ('COMPANY', 'STUDIO', 'UNIVERSITY', 'INSTITUTION', 'GOVERNMENT', 'NGO', 'INDIVIDUAL', 'OTHER');
 
 -- CreateEnum
 CREATE TYPE "VerificationStatus" AS ENUM ('PENDING', 'VERIFIED', 'REJECTED', 'SUSPENDED');
+
+-- CreateEnum
+CREATE TYPE "ProfessionalVerificationLevel" AS ENUM ('BASIC', 'PROFESSIONAL', 'EXPERT');
+
+-- CreateEnum
+CREATE TYPE "VerificationEntityType" AS ENUM ('PROFESSIONAL_PROFILE', 'JURY_PROFILE', 'ORGANIZATION');
+
+-- CreateEnum
+CREATE TYPE "VerificationRequestStatus" AS ENUM ('PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'SUSPENDED');
 
 -- CreateEnum
 CREATE TYPE "CompetitionStatus" AS ENUM ('DRAFT', 'PENDING_REVIEW', 'PUBLISHED', 'REGISTRATION_OPEN', 'SUBMISSION_OPEN', 'SUBMISSION_CLOSED', 'JUDGING', 'RESULTS_PUBLISHED', 'ARCHIVED', 'SUSPENDED');
@@ -117,6 +132,9 @@ CREATE TABLE "VerificationToken" (
 CREATE TABLE "Profile" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
+    "username" TEXT,
+    "displayName" TEXT,
+    "headline" TEXT,
     "firstName" TEXT,
     "lastName" TEXT,
     "avatarUrl" TEXT,
@@ -133,6 +151,113 @@ CREATE TABLE "Profile" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "Profile_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalProfile" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "professionalTitle" TEXT,
+    "summary" TEXT,
+    "yearsOfExperience" INTEGER,
+    "verificationStatus" "VerificationStatus" NOT NULL DEFAULT 'PENDING',
+    "verificationLevel" "ProfessionalVerificationLevel",
+    "verifiedAt" TIMESTAMP(3),
+    "verificationNote" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ProfessionalProfile_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalProfileRole" (
+    "id" TEXT NOT NULL,
+    "professionalProfileId" TEXT NOT NULL,
+    "role" "ProfessionalRole" NOT NULL,
+    "isPrimary" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "ProfessionalProfileRole_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalSkill" (
+    "id" TEXT NOT NULL,
+    "professionalProfileId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "level" INTEGER,
+
+    CONSTRAINT "ProfessionalSkill_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalEducation" (
+    "id" TEXT NOT NULL,
+    "professionalProfileId" TEXT NOT NULL,
+    "institution" TEXT NOT NULL,
+    "degree" TEXT,
+    "field" TEXT,
+    "startYear" INTEGER,
+    "endYear" INTEGER,
+    "description" TEXT,
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+
+    CONSTRAINT "ProfessionalEducation_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalExperience" (
+    "id" TEXT NOT NULL,
+    "professionalProfileId" TEXT NOT NULL,
+    "organization" TEXT NOT NULL,
+    "position" TEXT,
+    "location" TEXT,
+    "startDate" TIMESTAMP(3),
+    "endDate" TIMESTAMP(3),
+    "isCurrent" BOOLEAN NOT NULL DEFAULT false,
+    "description" TEXT,
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+
+    CONSTRAINT "ProfessionalExperience_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ProfessionalLink" (
+    "id" TEXT NOT NULL,
+    "professionalProfileId" TEXT NOT NULL,
+    "label" TEXT NOT NULL,
+    "url" TEXT NOT NULL,
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+
+    CONSTRAINT "ProfessionalLink_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "UserRoleAssignment" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "role" "UserRole" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "UserRoleAssignment_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "VerificationRequest" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "professionalProfileId" TEXT,
+    "entityType" "VerificationEntityType" NOT NULL,
+    "status" "VerificationRequestStatus" NOT NULL DEFAULT 'PENDING',
+    "requestedLevel" "ProfessionalVerificationLevel",
+    "submittedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "reviewedAt" TIMESTAMP(3),
+    "reviewerId" TEXT,
+    "reviewerNote" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "VerificationRequest_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -579,7 +704,67 @@ CREATE UNIQUE INDEX "VerificationToken_identifier_token_key" ON "VerificationTok
 CREATE UNIQUE INDEX "Profile_userId_key" ON "Profile"("userId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Profile_username_key" ON "Profile"("username");
+
+-- CreateIndex
 CREATE INDEX "Profile_country_city_idx" ON "Profile"("country", "city");
+
+-- CreateIndex
+CREATE INDEX "Profile_username_idx" ON "Profile"("username");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ProfessionalProfile_userId_key" ON "ProfessionalProfile"("userId");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalProfile_verificationStatus_idx" ON "ProfessionalProfile"("verificationStatus");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalProfile_verificationLevel_idx" ON "ProfessionalProfile"("verificationLevel");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalProfile_yearsOfExperience_idx" ON "ProfessionalProfile"("yearsOfExperience");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalProfileRole_role_idx" ON "ProfessionalProfileRole"("role");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ProfessionalProfileRole_professionalProfileId_role_key" ON "ProfessionalProfileRole"("professionalProfileId", "role");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalSkill_name_idx" ON "ProfessionalSkill"("name");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ProfessionalSkill_professionalProfileId_name_key" ON "ProfessionalSkill"("professionalProfileId", "name");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalEducation_professionalProfileId_sortOrder_idx" ON "ProfessionalEducation"("professionalProfileId", "sortOrder");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalExperience_professionalProfileId_sortOrder_idx" ON "ProfessionalExperience"("professionalProfileId", "sortOrder");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalExperience_organization_idx" ON "ProfessionalExperience"("organization");
+
+-- CreateIndex
+CREATE INDEX "ProfessionalLink_professionalProfileId_sortOrder_idx" ON "ProfessionalLink"("professionalProfileId", "sortOrder");
+
+-- CreateIndex
+CREATE INDEX "UserRoleAssignment_role_idx" ON "UserRoleAssignment"("role");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "UserRoleAssignment_userId_role_key" ON "UserRoleAssignment"("userId", "role");
+
+-- CreateIndex
+CREATE INDEX "VerificationRequest_userId_status_idx" ON "VerificationRequest"("userId", "status");
+
+-- CreateIndex
+CREATE INDEX "VerificationRequest_professionalProfileId_status_idx" ON "VerificationRequest"("professionalProfileId", "status");
+
+-- CreateIndex
+CREATE INDEX "VerificationRequest_entityType_status_idx" ON "VerificationRequest"("entityType", "status");
+
+-- CreateIndex
+CREATE INDEX "VerificationRequest_reviewerId_idx" ON "VerificationRequest"("reviewerId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Organization_slug_key" ON "Organization"("slug");
@@ -814,6 +999,36 @@ ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId"
 
 -- AddForeignKey
 ALTER TABLE "Profile" ADD CONSTRAINT "Profile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalProfile" ADD CONSTRAINT "ProfessionalProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalProfileRole" ADD CONSTRAINT "ProfessionalProfileRole_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalSkill" ADD CONSTRAINT "ProfessionalSkill_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalEducation" ADD CONSTRAINT "ProfessionalEducation_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalExperience" ADD CONSTRAINT "ProfessionalExperience_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ProfessionalLink" ADD CONSTRAINT "ProfessionalLink_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "UserRoleAssignment" ADD CONSTRAINT "UserRoleAssignment_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "VerificationRequest" ADD CONSTRAINT "VerificationRequest_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "VerificationRequest" ADD CONSTRAINT "VerificationRequest_professionalProfileId_fkey" FOREIGN KEY ("professionalProfileId") REFERENCES "ProfessionalProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "VerificationRequest" ADD CONSTRAINT "VerificationRequest_reviewerId_fkey" FOREIGN KEY ("reviewerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Organization" ADD CONSTRAINT "Organization_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
