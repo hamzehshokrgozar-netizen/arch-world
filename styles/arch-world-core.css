@@ -1,0 +1,132 @@
+﻿/**
+ * ARCH.WORLD CORE CSS v1.0
+ * Global visual source of truth.
+ */
+
+:root {
+  /* Colors */
+  --aw-color-ink: #111111;
+  --aw-color-paper: #ffffff;
+  --aw-color-surface: #f7f7f5;
+  --aw-color-surface-muted: #f1f1ee;
+
+  --aw-color-line: #deded9;
+  --aw-color-line-strong: #c8c8c2;
+
+  --aw-color-text: #111111;
+  --aw-color-text-muted: #666666;
+  --aw-color-text-soft: #888888;
+
+  --aw-color-accent: #111111;
+  --aw-color-inverse: #ffffff;
+
+  --aw-color-success: #2f6b4f;
+  --aw-color-warning: #9a6a16;
+  --aw-color-danger: #9b3d3d;
+
+  /* Typography */
+  --aw-font-sans: Vazirmatn, Arial, sans-serif;
+  --aw-font-display: Vazirmatn, Arial, sans-serif;
+
+  --aw-font-hero-size: 72px;
+  --aw-font-h1-size: 52px;
+  --aw-font-h2-size: 40px;
+  --aw-font-h3-size: 30px;
+  --aw-font-h4-size: 24px;
+  --aw-font-large-body-size: 20px;
+  --aw-font-body-size: 16px;
+  --aw-font-small-size: 14px;
+  --aw-font-caption-size: 12px;
+
+  /* Spacing */
+  --aw-space-1: 4px;
+  --aw-space-2: 8px;
+  --aw-space-3: 12px;
+  --aw-space-4: 16px;
+  --aw-space-5: 24px;
+  --aw-space-6: 32px;
+  --aw-space-7: 48px;
+  --aw-space-8: 64px;
+  --aw-space-9: 80px;
+  --aw-space-10: 96px;
+  --aw-space-11: 128px;
+
+  /* Radius */
+  --aw-radius-none: 0px;
+  --aw-radius-sm: 4px;
+  --aw-radius-md: 8px;
+  --aw-radius-lg: 12px;
+  --aw-radius-xl: 16px;
+  --aw-radius-pill: 999px;
+
+  /* Layout */
+  --aw-container: 1320px;
+  --aw-content: 1180px;
+
+  /* Motion */
+  --aw-motion-fast: 180ms;
+  --aw-motion-standard: 350ms;
+  --aw-motion-slow: 650ms;
+  --aw-motion-dramatic: 1000ms;
+
+  --aw-ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Image ratios */
+  --aw-ratio-competition: 16 / 9;
+  --aw-ratio-project: 4 / 3;
+  --aw-ratio-portrait: 3 / 4;
+  --aw-ratio-square: 1 / 1;
+  --aw-ratio-hero: 16 / 9;
+}
+
+/* Mobile typography */
+@media (max-width: 767px) {
+  :root {
+    --aw-font-hero-size: 42px;
+    --aw-font-h1-size: 36px;
+    --aw-font-h2-size: 30px;
+    --aw-font-h3-size: 24px;
+    --aw-font-h4-size: 21px;
+    --aw-font-large-body-size: 18px;
+    --aw-font-body-size: 15px;
+    --aw-font-small-size: 13px;
+  }
+}
+
+/* ============================================================
+   ARCH.WORLD CORE UTILITIES v1.0
+   ============================================================ */
+
+.aw-container {
+  width: min(100% - 32px, var(--aw-container));
+  margin-inline: auto;
+}
+
+.aw-content {
+  width: min(100%, var(--aw-content));
+  margin-inline: auto;
+}
+
+.aw-font-display {
+  font-family: var(--aw-font-display);
+}
+
+.aw-font-body {
+  font-family: var(--aw-font-sans);
+}
+
+.aw-text {
+  color: var(--aw-color-text);
+}
+
+.aw-text-muted {
+  color: var(--aw-color-text-muted);
+}
+
+.aw-surface {
+  background: var(--aw-color-surface);
+}
+
+.aw-border {
+  border-color: var(--aw-color-line);
+}

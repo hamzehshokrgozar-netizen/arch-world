@@ -1,0 +1,124 @@
+﻿/**
+ * ARCH.WORLD MOTION CORE v1.0
+ * Central motion language.
+ */
+
+.aw-motion-page-reveal {
+  animation:
+    aw-core-page-reveal
+    var(--aw-motion-slow)
+    var(--aw-ease-arch)
+    both;
+}
+
+@keyframes aw-core-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aw-motion-card {
+  will-change: transform, box-shadow;
+
+  transition:
+    transform var(--aw-motion-standard) var(--aw-ease-arch),
+    box-shadow var(--aw-motion-standard) var(--aw-ease-arch),
+    border-color var(--aw-motion-standard) ease;
+}
+
+.aw-motion-card:hover {
+  transform:
+    translateY(-4px)
+    scale(1.02);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.09);
+}
+
+.aw-motion-stagger {
+  animation:
+    aw-core-card-stagger
+    var(--aw-motion-slow)
+    var(--aw-ease-arch)
+    both;
+
+  animation-delay:
+    var(--aw-stagger-delay, 0ms);
+}
+
+@keyframes aw-core-card-stagger {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aw-motion-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.aw-motion-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.045) 50%,
+      transparent 100%
+    );
+
+  transform: translateX(-100%);
+
+  transition:
+    opacity var(--aw-motion-standard) var(--aw-ease-arch),
+    transform 700ms var(--aw-ease-arch);
+}
+
+.aw-motion-sweep:hover::after {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-motion-page-reveal,
+  .aw-motion-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .aw-motion-card {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .aw-motion-card:hover {
+    transform: none !important;
+  }
+
+  .aw-motion-sweep::after,
+  .aw-motion-sweep:hover::after {
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

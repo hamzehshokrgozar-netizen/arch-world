@@ -1,0 +1,1252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum UserRole {
+  PARTICIPANT
+  ORGANIZER
+  JURY
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+  DELETED
+}
+
+enum ProfessionalRole {
+  ARCHITECT
+  URBAN_DESIGNER
+  URBAN_PLANNER
+  LANDSCAPE_ARCHITECT
+  INTERIOR_DESIGNER
+  STRUCTURAL_ENGINEER
+  BIM_SPECIALIST
+  RESEARCHER
+  ACADEMIC
+  DEVELOPER
+  ENGINEER
+  PHOTOGRAPHER
+  JOURNALIST
+  DESIGNER
+  STUDENT
+  ORGANIZER
+  JURY
+  OTHER
+}
+
+enum OrganizationType {
+  COMPANY
+  STUDIO
+  UNIVERSITY
+  INSTITUTION
+  GOVERNMENT
+  NGO
+  INDIVIDUAL
+  OTHER
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum ProfessionalVerificationLevel {
+  BASIC
+  PROFESSIONAL
+  EXPERT
+}
+
+enum VerificationEntityType {
+  PROFESSIONAL_PROFILE
+  JURY_PROFILE
+  ORGANIZATION
+}
+
+enum VerificationRequestStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum CompetitionStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REGISTRATION_OPEN
+  SUBMISSION_OPEN
+  SUBMISSION_CLOSED
+  JUDGING
+  RESULTS_PUBLISHED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum CompetitionType {
+  ARCHITECTURE
+  URBAN_DESIGN
+  URBAN_PLANNING
+  LANDSCAPE
+  INTERIOR_DESIGN
+  RESTORATION
+  SUSTAINABLE_DESIGN
+  PARAMETRIC_DESIGN
+  RESEARCH
+  STUDENT
+  OTHER
+}
+
+enum ParticipationType {
+  INDIVIDUAL
+  TEAM
+  BOTH
+}
+
+enum CompetitionAccess {
+  OPEN
+  INVITATION_ONLY
+  RESTRICTED
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum SubmissionStatus {
+  DRAFT
+  SUBMITTED
+  VALIDATED
+  INVALID
+  WITHDRAWN
+  DISQUALIFIED
+  LOCKED
+}
+
+enum FileType {
+  PDF
+  JPG
+  JPEG
+  PNG
+  ZIP
+  OTHER
+}
+
+enum JuryInvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  REMOVED
+}
+
+enum ConflictStatus {
+  DECLARED
+  CLEARED
+  CONFLICT
+  REVIEW_REQUIRED
+}
+
+enum EvaluationStatus {
+  PENDING
+  IN_PROGRESS
+  SUBMITTED
+  LOCKED
+}
+
+enum ResultAwardType {
+  FIRST_PRIZE
+  SECOND_PRIZE
+  THIRD_PRIZE
+  HONORABLE_MENTION
+  FINALIST
+  SPECIAL_MENTION
+  OTHER
+}
+
+enum CertificateType {
+  PARTICIPANT
+  FINALIST
+  WINNER
+  JURY
+  ORGANIZER
+}
+
+enum CertificateStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWING
+  RESOLVED
+  REJECTED
+}
+
+enum ReportTargetType {
+  USER
+  ORGANIZATION
+  COMPETITION
+  SUBMISSION
+  COMMENT
+}
+
+enum NotificationType {
+  SYSTEM
+  REGISTRATION
+  PAYMENT
+  SUBMISSION
+  JURY
+  RESULTS
+  CERTIFICATE
+  DEADLINE
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  PUBLISH
+  APPROVE
+  REJECT
+  SUSPEND
+  LOGIN
+  LOGOUT
+  PAYMENT
+  SUBMIT
+  EVALUATE
+  RESULT_PUBLISH
+  CERTIFICATE_ISSUE
+}
+
+enum IdeaStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  role          UserRole   @default(PARTICIPANT)
+  status        UserStatus @default(ACTIVE)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  profile             Profile?
+  professionalProfile ProfessionalProfile?
+
+  ideas    Idea[]
+  accounts Account[]
+  sessions Session[]
+
+  roleAssignments      UserRoleAssignment[]
+  verificationRequests VerificationRequest[]
+  reviewedVerifications VerificationRequest[] @relation("VerificationReviewer")
+
+  organizationMemberships OrganizationMember[]
+  ownedOrganizations      Organization[]       @relation("OrganizationOwner")
+
+  registrations   Registration[]
+  teamMemberships TeamMember[]
+  createdTeams    Team[]         @relation("TeamCreator")
+
+  juryProfile JuryMember?
+
+  certificates  Certificate[]
+  notifications Notification[]
+  reports       Report[]       @relation("ReportCreator")
+  auditLogs     AuditLog[]
+  payments      Payment[]
+
+  @@index([role])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================================
+// BASIC PROFILE
+// ============================================================
+
+model Profile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+
+  username    String?  @unique
+  displayName String?
+  headline    String?
+
+  firstName   String?
+  lastName    String?
+  avatarUrl   String?
+  bio         String?  @db.Text
+
+  country     String?
+  city        String?
+
+  website     String?
+  instagram   String?
+  linkedin    String?
+
+  education   String?  @db.Text
+  experience  String?  @db.Text
+  skills      String[] @default([])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([country, city])
+  @@index([username])
+}
+
+// ============================================================
+// PROFESSIONAL PROFILE
+// ============================================================
+
+model ProfessionalProfile {
+  id                 String                        @id @default(cuid())
+  userId             String                        @unique
+
+  professionalTitle  String?
+  summary            String?                       @db.Text
+  yearsOfExperience  Int?
+
+  verificationStatus VerificationStatus            @default(PENDING)
+  verificationLevel  ProfessionalVerificationLevel?
+  verifiedAt         DateTime?
+  verificationNote   String?                       @db.Text
+
+  createdAt          DateTime                      @default(now())
+  updatedAt          DateTime                      @updatedAt
+
+  user                 User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  roles                ProfessionalProfileRole[]
+  skills               ProfessionalSkill[]
+  educations           ProfessionalEducation[]
+  experiences          ProfessionalExperience[]
+  links                ProfessionalLink[]
+  verificationRequests VerificationRequest[]
+
+  @@index([verificationStatus])
+  @@index([verificationLevel])
+  @@index([yearsOfExperience])
+}
+
+model ProfessionalProfileRole {
+  id                    String             @id @default(cuid())
+  professionalProfileId String
+  role                  ProfessionalRole
+  isPrimary             Boolean            @default(false)
+
+  professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([professionalProfileId, role])
+  @@index([role])
+}
+
+model ProfessionalSkill {
+  id                    String             @id @default(cuid())
+  professionalProfileId String
+  name                  String
+  level                 Int?
+
+  professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([professionalProfileId, name])
+  @@index([name])
+}
+
+model ProfessionalEducation {
+  id                    String   @id @default(cuid())
+  professionalProfileId String
+
+  institution           String
+  degree                String?
+  field                 String?
+
+  startYear             Int?
+  endYear               Int?
+
+  description           String?  @db.Text
+  sortOrder             Int      @default(0)
+
+  professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@index([professionalProfileId, sortOrder])
+}
+
+model ProfessionalExperience {
+  id                    String   @id @default(cuid())
+  professionalProfileId String
+
+  organization          String
+  position              String?
+  location              String?
+
+  startDate             DateTime?
+  endDate               DateTime?
+  isCurrent             Boolean  @default(false)
+
+  description           String?   @db.Text
+  sortOrder             Int       @default(0)
+
+  professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@index([professionalProfileId, sortOrder])
+  @@index([organization])
+}
+
+model ProfessionalLink {
+  id                    String   @id @default(cuid())
+  professionalProfileId String
+
+  label                 String
+  url                   String
+  sortOrder             Int      @default(0)
+
+  professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@index([professionalProfileId, sortOrder])
+}
+
+// ============================================================
+// MULTI ROLE SYSTEM
+// ============================================================
+
+model UserRoleAssignment {
+  id        String   @id @default(cuid())
+  userId    String
+  role      UserRole
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, role])
+  @@index([role])
+}
+
+// ============================================================
+// VERIFICATION
+// ============================================================
+
+model VerificationRequest {
+  id                    String                     @id @default(cuid())
+  userId                String
+
+  professionalProfileId String?
+  entityType            VerificationEntityType
+
+  status                VerificationRequestStatus  @default(PENDING)
+
+  requestedLevel        ProfessionalVerificationLevel?
+
+  submittedAt           DateTime                   @default(now())
+  reviewedAt            DateTime?
+
+  reviewerId            String?
+  reviewerNote          String?                    @db.Text
+
+  createdAt             DateTime                   @default(now())
+  updatedAt             DateTime                   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  professionalProfile ProfessionalProfile? @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  reviewer User? @relation("VerificationReviewer", fields: [reviewerId], references: [id])
+
+  @@index([userId, status])
+  @@index([professionalProfileId, status])
+  @@index([entityType, status])
+  @@index([reviewerId])
+}
+
+// ============================================================
+// ORGANIZATIONS
+// ============================================================
+
+model Organization {
+  id                 String             @id @default(cuid())
+  ownerId            String
+
+  name               String
+  slug               String             @unique
+
+  logoUrl            String?
+  description        String?            @db.Text
+  website            String?
+
+  country            String?
+  city               String?
+  contactEmail       String?
+
+  type               OrganizationType
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  owner        User                 @relation("OrganizationOwner", fields: [ownerId], references: [id])
+
+  members      OrganizationMember[]
+  competitions Competition[]
+
+  @@index([ownerId])
+  @@index([verificationStatus])
+  @@index([type])
+}
+
+model OrganizationMember {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+
+  role           String
+
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+// ============================================================
+// IDEAS
+// ============================================================
+
+model Idea {
+  id          String     @id @default(cuid())
+  userId      String
+
+  title       String
+  description String     @db.Text
+  category    String
+  location    String?
+
+  status      IdeaStatus @default(PUBLISHED)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================
+// COMPETITIONS
+// ============================================================
+
+model Competition {
+  id                String            @id @default(cuid())
+  organizationId    String
+
+  title             String
+  slug              String            @unique
+  shortDescription  String?
+  description       String?           @db.Text
+  coverImageUrl     String?
+
+  category          CompetitionType
+  participationType ParticipationType
+  access            CompetitionAccess @default(OPEN)
+
+  location          String?
+  country           String?
+
+  status            CompetitionStatus @default(DRAFT)
+
+  isFree            Boolean           @default(true)
+  entryFee          Decimal?          @db.Decimal(12, 2)
+  currency          String            @default("IRR")
+
+  featured          Boolean           @default(false)
+  publishedAt       DateTime?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  organization  Organization          @relation(fields: [organizationId], references: [id])
+
+  rules         CompetitionRule[]
+  timelines     CompetitionTimeline[]
+  prizes        CompetitionPrize[]
+  faqs          CompetitionFaq[]
+
+  registrations Registration[]
+  teams         Team[]
+  submissions   Submission[]
+
+  jury          CompetitionJury[]
+  rubric        EvaluationRubric?
+  results       Result[]
+  awards        Award[]
+
+  payments      Payment[]
+  certificates  Certificate[]
+  reports       Report[]
+  auditLogs     AuditLog[]
+  evaluations   Evaluation[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([category])
+  @@index([isFree])
+  @@index([featured])
+  @@index([country])
+  @@index([publishedAt])
+  @@index([status, category, isFree])
+}
+
+model CompetitionRule {
+  id            String @id @default(cuid())
+  competitionId String
+
+  title         String
+  content       String @db.Text
+  sortOrder     Int    @default(0)
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([competitionId, sortOrder])
+}
+
+model CompetitionTimeline {
+  id            String    @id @default(cuid())
+  competitionId String
+
+  title         String
+  description   String?   @db.Text
+
+  startsAt      DateTime?
+  endsAt        DateTime?
+
+  sortOrder     Int       @default(0)
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([competitionId, sortOrder])
+  @@index([competitionId, startsAt])
+}
+
+model CompetitionPrize {
+  id            String   @id @default(cuid())
+  competitionId String
+
+  title         String
+  description   String?  @db.Text
+
+  amount        Decimal? @db.Decimal(12, 2)
+  currency      String   @default("IRR")
+
+  sortOrder     Int      @default(0)
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([competitionId, sortOrder])
+}
+
+model CompetitionFaq {
+  id            String @id @default(cuid())
+  competitionId String
+
+  question      String
+  answer        String @db.Text
+  sortOrder     Int    @default(0)
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([competitionId, sortOrder])
+}
+
+// ============================================================
+// REGISTRATION & TEAMS
+// ============================================================
+
+model Registration {
+  id              String             @id @default(cuid())
+  competitionId   String
+  userId          String
+
+  teamId          String?
+
+  participantCode String             @unique
+
+  status          RegistrationStatus @default(PENDING)
+  paymentStatus   PaymentStatus      @default(PENDING)
+
+  registeredAt    DateTime           @default(now())
+  confirmedAt     DateTime?
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id])
+
+  team Team? @relation(fields: [teamId], references: [id])
+
+  submissions Submission[]
+  payments    Payment[]
+
+  @@unique([competitionId, userId])
+  @@index([competitionId, status])
+  @@index([userId])
+  @@index([teamId])
+  @@index([paymentStatus])
+}
+
+model Team {
+  id            String   @id @default(cuid())
+  competitionId String
+  createdById   String
+
+  name          String
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  createdBy User @relation("TeamCreator", fields: [createdById], references: [id])
+
+  members       TeamMember[]
+  registrations Registration[]
+  submissions   Submission[]
+
+  @@unique([competitionId, name])
+  @@index([competitionId])
+  @@index([createdById])
+}
+
+model TeamMember {
+  id       String   @id @default(cuid())
+  teamId   String
+  userId   String
+
+  role     String?
+  joinedAt DateTime @default(now())
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+  @@index([userId])
+}
+
+// ============================================================
+// SUBMISSIONS
+// ============================================================
+
+model Submission {
+  id             String           @id @default(cuid())
+  competitionId  String
+
+  registrationId String?
+  teamId         String?
+
+  submissionCode String           @unique
+
+  title          String
+  description    String?          @db.Text
+
+  status         SubmissionStatus @default(DRAFT)
+
+  version        Int              @default(1)
+  isAnonymous    Boolean          @default(true)
+
+  submittedAt    DateTime?
+  lockedAt       DateTime?
+
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  registration Registration? @relation(fields: [registrationId], references: [id])
+
+  team Team? @relation(fields: [teamId], references: [id])
+
+  files         SubmissionFile[]
+  juryConflicts JuryConflict[]
+
+  result        Result?
+  awards        Award[]
+  reports       Report[]
+  auditLogs     AuditLog[]
+  evaluations   Evaluation[]
+
+  @@index([competitionId, status])
+  @@index([registrationId])
+  @@index([teamId])
+  @@index([submittedAt])
+}
+
+model SubmissionFile {
+  id           String   @id @default(cuid())
+  submissionId String
+
+  fileType     FileType
+  fileName     String
+
+  storageKey   String
+  storageUrl   String?
+
+  mimeType     String?
+  sizeBytes    BigInt?
+  checksum     String?
+
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, sortOrder])
+}
+
+// ============================================================
+// JURY
+// ============================================================
+
+model JuryMember {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+
+  expertise          String?            @db.Text
+  bio                String?            @db.Text
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  competitions CompetitionJury[]
+  conflicts    JuryConflict[]
+  evaluations  Evaluation[]
+
+  @@index([verificationStatus])
+}
+
+model CompetitionJury {
+  id            String               @id @default(cuid())
+  competitionId String
+  juryId        String
+
+  status        JuryInvitationStatus @default(PENDING)
+
+  invitedAt     DateTime             @default(now())
+  respondedAt   DateTime?
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  jury JuryMember @relation(fields: [juryId], references: [id], onDelete: Cascade)
+
+  @@unique([competitionId, juryId])
+  @@index([juryId, status])
+}
+
+model JuryConflict {
+  id            String         @id @default(cuid())
+  competitionId String
+  juryId        String
+  submissionId  String?
+
+  status        ConflictStatus
+
+  reason        String?        @db.Text
+  createdAt     DateTime       @default(now())
+
+  jury JuryMember @relation(fields: [juryId], references: [id], onDelete: Cascade)
+
+  submission Submission? @relation(fields: [submissionId], references: [id])
+
+  @@index([competitionId, juryId])
+  @@index([submissionId])
+}
+
+// ============================================================
+// EVALUATION
+// ============================================================
+
+model EvaluationRubric {
+  id            String   @id @default(cuid())
+  competitionId String   @unique
+
+  title         String
+  description   String?  @db.Text
+
+  maxScore      Decimal  @default(100) @db.Decimal(5, 2)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  criteria EvaluationCriterion[]
+}
+
+model EvaluationCriterion {
+  id          String  @id @default(cuid())
+  rubricId    String
+
+  title       String
+  description String? @db.Text
+
+  weight      Decimal @db.Decimal(6, 3)
+  maxScore    Decimal @default(100) @db.Decimal(5, 2)
+
+  sortOrder   Int     @default(0)
+
+  rubric EvaluationRubric @relation(fields: [rubricId], references: [id], onDelete: Cascade)
+
+  scores EvaluationScore[]
+
+  @@index([rubricId, sortOrder])
+}
+
+model Evaluation {
+  id            String           @id @default(cuid())
+
+  competitionId String
+  submissionId  String
+  juryId        String
+
+  status        EvaluationStatus @default(PENDING)
+
+  totalScore    Decimal?         @db.Decimal(8, 3)
+  comment       String?          @db.Text
+
+  startedAt     DateTime?
+  submittedAt   DateTime?
+  lockedAt      DateTime?
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  jury JuryMember @relation(fields: [juryId], references: [id], onDelete: Cascade)
+
+  scores EvaluationScore[]
+
+  @@unique([submissionId, juryId])
+  @@index([competitionId, status])
+  @@index([juryId, status])
+}
+
+model EvaluationScore {
+  id           String  @id @default(cuid())
+  evaluationId String
+  criterionId  String
+
+  score        Decimal @db.Decimal(8, 3)
+  comment      String? @db.Text
+
+  evaluation Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+
+  criterion EvaluationCriterion @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  @@unique([evaluationId, criterionId])
+  @@index([criterionId])
+}
+
+// ============================================================
+// RESULTS & AWARDS
+// ============================================================
+
+model Result {
+  id            String    @id @default(cuid())
+  competitionId String
+
+  submissionId  String    @unique
+
+  rank          Int?
+  totalScore    Decimal?  @db.Decimal(8, 3)
+
+  juryComment   String?   @db.Text
+
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([competitionId, rank])
+}
+
+model Award {
+  id            String          @id @default(cuid())
+  competitionId String
+  submissionId  String?
+
+  title         String
+  type          ResultAwardType
+
+  amount        Decimal?        @db.Decimal(12, 2)
+  currency      String          @default("IRR")
+
+  description   String?         @db.Text
+
+  createdAt     DateTime        @default(now())
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  submission Submission? @relation(fields: [submissionId], references: [id])
+
+  @@index([competitionId, type])
+  @@index([submissionId])
+}
+
+// ============================================================
+// PAYMENTS
+// ============================================================
+
+model Payment {
+  id              String        @id @default(cuid())
+
+  userId          String
+  competitionId   String
+  registrationId  String?
+
+  amount          Decimal       @db.Decimal(12, 2)
+  currency        String        @default("IRR")
+
+  status          PaymentStatus @default(PENDING)
+
+  gateway         String?
+  transactionId   String?       @unique
+  authority       String?
+  referenceNumber String?
+
+  metadata        Json?
+
+  createdAt       DateTime      @default(now())
+  paidAt          DateTime?
+
+  user User @relation(fields: [userId], references: [id])
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  registration Registration? @relation(fields: [registrationId], references: [id])
+
+  @@index([userId])
+  @@index([competitionId, status])
+  @@index([registrationId])
+}
+
+// ============================================================
+// CERTIFICATES
+// ============================================================
+
+model Certificate {
+  id               String            @id @default(cuid())
+
+  userId           String
+  competitionId    String
+
+  type             CertificateType
+
+  verificationCode String            @unique
+
+  title            String
+
+  issuedAt         DateTime          @default(now())
+
+  status           CertificateStatus @default(ACTIVE)
+
+  metadata         Json?
+
+  user User @relation(fields: [userId], references: [id])
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([competitionId])
+  @@index([type])
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+
+  type      NotificationType
+
+  title     String
+  message   String           @db.Text
+
+  data      Json?
+
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+// ============================================================
+// REPORTS
+// ============================================================
+
+model Report {
+  id          String           @id @default(cuid())
+  reporterId  String
+
+  targetType  ReportTargetType
+  targetId    String
+
+  reason      String
+  description String?          @db.Text
+
+  status      ReportStatus     @default(OPEN)
+
+  resolvedAt  DateTime?
+  createdAt   DateTime         @default(now())
+
+  reporter User @relation("ReportCreator", fields: [reporterId], references: [id])
+
+  competition Competition? @relation(fields: [targetCompetitionId], references: [id], onDelete: Cascade)
+
+  submission Submission? @relation(fields: [targetSubmissionId], references: [id], onDelete: Cascade)
+
+  targetCompetitionId String?
+  targetSubmissionId  String?
+
+  @@index([targetType, targetId])
+  @@index([status])
+  @@index([reporterId])
+}
+
+// ============================================================
+// AUDIT LOG
+// ============================================================
+
+model AuditLog {
+  id            String      @id @default(cuid())
+
+  userId        String?
+  competitionId String?
+  submissionId  String?
+
+  action        AuditAction
+
+  entityType    String
+  entityId      String
+
+  metadata      Json?
+
+  ipAddress     String?
+  userAgent     String?
+
+  createdAt     DateTime    @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  competition Competition? @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+
+  submission Submission? @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([competitionId, createdAt])
+  @@index([submissionId, createdAt])
+  @@index([entityType, entityId])
+}
+
+// ============================================================
+// SITE SETTINGS
+// ============================================================
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+
+  updatedAt DateTime @updatedAt
+}
+

@@ -1,0 +1,232 @@
+/* =========================================================
+   ARCH.WORLD — MOTION SYSTEM
+   Competition Card / Editorial Architecture
+   ========================================================= */
+
+.arch-motion-card {
+  position: relative;
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch),
+    box-shadow var(--zy-motion-standard) var(--zy-ease-arch),
+    border-color var(--zy-motion-fast) var(--zy-ease-arch);
+  will-change: transform;
+}
+
+.arch-motion-card:hover {
+  transform: translateY(var(--zy-hover-y));
+}
+
+/* Architectural cover */
+.arch-motion-card .card-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Architectural line movement */
+.arch-motion-card .cover-lines {
+  transition:
+    transform var(--zy-motion-slow) var(--zy-ease-arch),
+    opacity var(--zy-motion-standard) var(--zy-ease-arch);
+  transform-origin: center;
+}
+
+.arch-motion-card:hover .cover-lines {
+  transform: translateX(8px) scale(1.015);
+}
+
+/* Competition number */
+.arch-motion-card .cover-number {
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch),
+    opacity var(--zy-motion-standard) var(--zy-ease-arch);
+}
+
+.arch-motion-card:hover .cover-number {
+  transform: translateY(-3px);
+}
+
+/* Featured label */
+.arch-motion-card .featured {
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch),
+    opacity var(--zy-motion-standard) var(--zy-ease-arch);
+}
+
+.arch-motion-card:hover .featured {
+  transform: translateY(-2px);
+}
+
+/* Card status / arrow */
+.arch-motion-card .card-status svg {
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch);
+}
+
+.arch-motion-card:hover .card-status svg {
+  transform: translate(-4px, -4px);
+}
+
+/* Text refinement */
+.arch-motion-card .card-prize {
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch);
+}
+
+.arch-motion-card:hover .card-prize {
+  transform: translateX(2px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .arch-motion-card,
+  .arch-motion-card .cover-lines,
+  .arch-motion-card .cover-number,
+  .arch-motion-card .featured,
+  .arch-motion-card .card-status svg,
+  .arch-motion-card .card-prize {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD — MOTION v1.1
+   PAGE REVEAL
+   ========================================================= */
+
+@keyframes aw-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arch-page-reveal {
+  animation:
+    aw-page-reveal
+    var(--zy-motion-slow)
+    var(--zy-ease-arch)
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-page-reveal {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD — CARD STAGGER
+   Competition Grid / Editorial Reveal
+   ========================================================= */
+
+@keyframes aw-card-stagger {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arch-card-stagger {
+  animation:
+    aw-card-stagger
+    var(--zy-motion-slow)
+    var(--zy-ease-arch)
+    both;
+  animation-delay: var(--aw-stagger-delay, 0ms);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .arch-card-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* =========================================================
+   ARCH.WORLD — Competition Card Hover
+   ========================================================= */
+
+.arch-card-stagger {
+  will-change: transform, box-shadow;
+  transition:
+    transform var(--zy-motion-standard) var(--zy-ease-arch),
+    box-shadow var(--zy-motion-standard) var(--zy-ease-arch),
+    border-color var(--zy-motion-standard) ease;
+}
+
+.arch-card-stagger:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-card-stagger {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .arch-card-stagger:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD — Architectural Visual Layer
+   ========================================================= */
+
+.arch-card-stagger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.045) 50%,
+      transparent 100%
+    );
+  transform: translateX(-100%);
+  transition:
+    opacity var(--zy-motion-standard) var(--zy-ease-arch),
+    transform 700ms var(--zy-ease-arch);
+}
+
+.arch-card-stagger:hover::before {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-card-stagger::before,
+  .arch-card-stagger:hover::before {
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   ARCH.WORLD CORE MOTION BRIDGE v1.0
+   ============================================================ */
+
+:root {
+  --arch-motion-fast: var(--aw-motion-fast);
+  --arch-motion-standard: var(--aw-motion-standard);
+  --arch-motion-slow: var(--aw-motion-slow);
+  --arch-motion-dramatic: var(--aw-motion-dramatic);
+  --arch-ease: var(--aw-ease-arch);
+}

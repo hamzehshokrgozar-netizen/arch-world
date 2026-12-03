@@ -1,0 +1,1044 @@
+﻿}
+
+.aw-opportunity-detail-status > strong {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+.aw-opportunity-detail-status > div {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.aw-opportunity-detail-status small,
+.aw-opportunity-detail-status b {
+  display: block;
+}
+
+.aw-opportunity-detail-status small {
+  color: var(--text-muted);
+  font-size: 9px;
+  margin-bottom: 7px;
+}
+
+.aw-opportunity-detail-status b {
+  font-size: 11px;
+}
+
+.aw-opportunity-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 60px;
+  padding: 70px 0;
+}
+
+.aw-opportunity-detail-content {
+  border-top: 1px solid var(--line);
+}
+
+.aw-opportunity-detail-content article {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 25px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-opportunity-detail-content article > span {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.aw-opportunity-detail-content h2 {
+  margin: 0 0 13px;
+  font-size: 20px;
+  letter-spacing: -.02em;
+}
+
+.aw-opportunity-detail-content p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.aw-opportunity-detail-action {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  padding: 26px;
+  background: var(--surface-dark);
+  color: #fff;
+}
+
+.aw-opportunity-detail-action > span {
+  display: block;
+  color: rgba(255,255,255,.5);
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.aw-opportunity-detail-action > strong {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 28px;
+}
+
+.aw-opportunity-detail-action button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.7);
+  padding: 13px;
+  font: inherit;
+  font-size: 11px;
+  cursor: not-allowed;
+}
+
+.aw-opportunity-detail-action button small {
+  color: rgba(255,255,255,.4);
+  font-size: 9px;
+}
+
+.aw-opportunity-related {
+  padding-top: 20px;
+}
+
+.aw-opportunity-related-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.aw-opportunity-related-head span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.aw-opportunity-related-head h2 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.aw-opportunity-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aw-opportunity-related-card {
+  position: relative;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.aw-opportunity-related-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--text);
+}
+
+.aw-opportunity-related-card > span {
+  position: absolute;
+  top: 20px;
+  inset-inline-start: 20px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.aw-opportunity-related-card h3 {
+  margin: 0 0 7px;
+  font-size: 22px;
+  letter-spacing: -.025em;
+}
+
+.aw-opportunity-related-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.aw-opportunity-related-card strong {
+  position: absolute;
+  inset-inline-end: 22px;
+  bottom: 20px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.aw-opportunity-detail-empty {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aw-opportunity-detail-empty span {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.aw-opportunity-detail-empty h1 {
+  margin: 16px 0 0;
+  font-size: clamp(34px, 5vw, 65px);
+  letter-spacing: -.04em;
+}
+
+@media (max-width: 900px) {
+  .aw-opportunity-detail-hero,
+  .aw-opportunity-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-opportunity-detail-action {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .aw-opportunity-detail {
+    padding-top: 25px;
+  }
+
+  .aw-opportunity-detail-shell {
+    width: min(100% - 28px, var(--content-width));
+  }
+
+  .aw-opportunity-detail-sample {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .aw-opportunity-detail-hero {
+    gap: 35px;
+    padding-bottom: 45px;
+  }
+
+  .aw-opportunity-detail-hero h1 {
+    font-size: clamp(38px, 11vw, 58px);
+  }
+
+  .aw-opportunity-detail-grid {
+    padding: 45px 0;
+  }
+
+  .aw-opportunity-detail-content article {
+    grid-template-columns: 35px 1fr;
+    gap: 14px;
+  }
+
+  .aw-opportunity-related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD â€” GLOBAL SEARCH V1
+   ========================================================= */
+
+.aw-search-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.aw-search-hero {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.aw-search-hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 34px 32px 56px;
+}
+
+.aw-search-back {
+  display: inline-flex;
+  margin-bottom: 44px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.aw-search-back:hover {
+  color: var(--text-strong);
+}
+
+.aw-search-kicker {
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.aw-search-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(42px, 7vw, 92px);
+  line-height: .94;
+  letter-spacing: -.055em;
+  font-weight: 500;
+}
+
+.aw-search-hero p {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.aw-global-search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  max-width: 860px;
+  margin-top: 38px;
+}
+
+.aw-global-search-form input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  outline: none;
+}
+
+.aw-global-search-form input:focus {
+  border-color: var(--text-strong);
+}
+
+.aw-global-search-form button {
+  min-height: 58px;
+  padding: 0 28px;
+  border: 1px solid var(--surface-dark);
+  border-radius: 6px;
+  background: var(--surface-dark);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aw-global-search-form button:hover {
+  opacity: .88;
+}
+
+.aw-search-query-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 860px;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.aw-search-query-row a {
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.aw-search-results {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 32px 100px;
+}
+
+.aw-search-results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 46px;
+}
+
+.aw-search-results-head span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.aw-search-results-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.aw-search-group {
+  margin-bottom: 64px;
+}
+
+.aw-search-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.aw-search-group-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.aw-search-group-head span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.aw-search-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 28px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.aw-search-card:hover {
+  background: var(--surface-soft);
+}
+
+.aw-search-card-type {
+  margin-bottom: 34px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.aw-search-card h4 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.aw-search-card p {
+  max-width: 560px;
+  margin: 14px 0 30px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aw-search-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-search-card-meta span:last-child {
+  color: var(--text-strong);
+  font-size: 18px;
+}
+
+.aw-search-empty {
+  padding: 100px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.aw-search-empty-code {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.aw-search-empty h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .aw-search-hero-inner,
+  .aw-search-results {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .aw-search-hero-inner {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .aw-search-back {
+    margin-bottom: 34px;
+  }
+
+  .aw-global-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-search-query-row,
+  .aw-search-results-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aw-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-search-card {
+    min-height: 210px;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD â€” GLOBAL SEARCH V2
+   Isolated namespace â€” does not affect Header
+   ========================================================= */
+
+.aw-global-search-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.aw-global-search-page .aw-global-search-hero {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.aw-global-search-page .aw-global-search-hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 34px 32px 56px;
+}
+
+.aw-global-search-page .aw-global-search-back {
+  display: inline-flex;
+  margin-bottom: 44px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.aw-global-search-page .aw-global-search-back:hover {
+  color: var(--text-strong);
+}
+
+.aw-global-search-page .aw-global-search-kicker {
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.aw-global-search-page h1 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(42px, 7vw, 92px);
+  line-height: .94;
+  letter-spacing: -.055em;
+  font-weight: 500;
+}
+
+.aw-global-search-page .aw-global-search-description {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.aw-global-search-page .aw-global-search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  max-width: 860px;
+  margin-top: 38px;
+}
+
+.aw-global-search-page .aw-global-search-form input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.aw-global-search-page .aw-global-search-form input:focus {
+  border-color: var(--text-strong);
+}
+
+.aw-global-search-page .aw-global-search-form button {
+  min-height: 58px;
+  padding: 0 28px;
+  border: 1px solid var(--surface-dark);
+  border-radius: 6px;
+  background: var(--surface-dark);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aw-global-search-page .aw-global-search-query {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 860px;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.aw-global-search-page .aw-global-search-query a {
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.aw-global-search-page .aw-global-search-results {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 32px 100px;
+}
+
+.aw-global-search-page .aw-global-search-results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 46px;
+}
+
+.aw-global-search-page .aw-global-search-results-head span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.aw-global-search-page .aw-global-search-results-head h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.aw-global-search-page .aw-global-search-group {
+  margin-bottom: 64px;
+}
+
+.aw-global-search-page .aw-global-search-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.aw-global-search-page .aw-global-search-group-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.aw-global-search-page .aw-global-search-group-head span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-global-search-page .aw-global-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.aw-global-search-page .aw-global-search-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 28px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.aw-global-search-page .aw-global-search-card:hover {
+  background: var(--surface-soft);
+}
+
+.aw-global-search-page .aw-global-search-card-type {
+  margin-bottom: 34px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.aw-global-search-page .aw-global-search-card h4 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.aw-global-search-page .aw-global-search-card p {
+  max-width: 560px;
+  margin: 14px 0 30px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aw-global-search-page .aw-global-search-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-global-search-page .aw-global-search-empty {
+  padding: 100px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.aw-global-search-page .aw-global-search-empty-code {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.aw-global-search-page .aw-global-search-empty h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .aw-global-search-page .aw-global-search-hero-inner,
+  .aw-global-search-page .aw-global-search-results {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .aw-global-search-page .aw-global-search-hero-inner {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .aw-global-search-page .aw-global-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-global-search-page .aw-global-search-query,
+  .aw-global-search-page .aw-global-search-results-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aw-global-search-page .aw-global-search-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   ARCH.WORLD ï¿½ GLOBAL SEARCH V1
+   Strictly scoped search styles
+   ========================================================= */
+
+.aw-global-search-page {
+  min-height: 70vh;
+  background: var(--bg);
+}
+
+.aw-global-search-page .aw-global-search-hero {
+  width: min(calc(100% - 80px), 1320px);
+  margin-inline: auto;
+  padding: 90px 0 60px;
+}
+
+.aw-global-search-page .aw-global-search-hero h1 {
+  margin: 0;
+  max-width: 900px;
+  font-family: var(--font-latin);
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.aw-global-search-page[dir="rtl"] .aw-global-search-hero h1 {
+  font-family: var(--font-persian);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.aw-global-search-page .aw-global-search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 36px;
+  max-width: 900px;
+}
+
+.aw-global-search-page .aw-global-search-form input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.aw-global-search-page .aw-global-search-form input:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(36, 35, 33, .07);
+}
+
+.aw-global-search-page .aw-global-search-form button {
+  min-height: 56px;
+  padding: 0 28px;
+  border: 1px solid var(--surface-dark);
+  border-radius: 10px;
+  background: var(--surface-dark);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aw-global-search-page .aw-global-search-form button:hover {
+  opacity: .9;
+}
+
+@media (max-width: 760px) {
+  .aw-global-search-page .aw-global-search-hero {
+    width: min(calc(100% - 40px), 1320px);
+    padding: 65px 0 40px;
+  }
+
+  .aw-global-search-page .aw-global-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-global-search-page .aw-global-search-form button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+
+ARCH.WORLD â€” V2 DESIGN LAYER
+   ---------------------------------------------------------
+   Legacy CSS provides compatibility for existing pages.
+   V2 appears AFTER legacy CSS so the new design wins
+   wherever selectors overlap.
+   ========================================================= */
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #eceae4;
+  --ink: #111111;
+  --muted: #686762;
+  --line: #d8d6cf;
+  --dark: #101010;
+  --dark-2: #181818;
+  --white: #ffffff;
+  --accent: #d9ff00;
+  --accent-2: #b8e600;
+  --danger: #ff4d35;
+  --radius: 2px;
+  --container: 1440px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", "Vazirmatn", "Noto Sans Arabic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin-inline: auto;
+}
+
+.page {
+  min-height: 70vh;
+  padding: 120px 0 80px;
+}
+
+.page-title {
+  margin: 0 0 40px;
+  font-size: clamp(42px, 7vw, 100px);
+  line-height: .92;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+
+.page-title span {
+  display: inline-block;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 60px);
+  line-height: .95;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.aw-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;

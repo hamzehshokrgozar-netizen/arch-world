@@ -1,0 +1,58 @@
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Next.js output and temporary Next.js workspaces
+.next/
+.next-*/
+.next.*
+
+# Deployment and build cache
+.vercel/
+.turbo/
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Misnamed previous ignore file
+.gitignore.txt
+ARCH_WORLD_AUDIT_*.txt
+ARCH_WORLD_AUDIT_PARTS/
+ARCH_WORLD_BACKUP_I18N_20260905_154249/
+ARCH_WORLD_BACKUP_I18N_V2_20260905_154354/
+ARCH_WORLD_BACKUP_PHASE_A_20260905_135241/
+ARCH_WORLD_BACKUP_PHASE_B_20260905_150825/
+_aw-backups/
+aw-backups/
+diagnostics/
+ARCH_WORLD_CURRENT_SOURCE.txt
+ARCH_WORLD_CURRENT_SOURCE.zip
+profile-current.txt
+project-files.txt
+typescript-error.txt
+typescript-project-check.txt
+.gitignore.txt

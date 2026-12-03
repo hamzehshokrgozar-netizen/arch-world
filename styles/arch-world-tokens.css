@@ -1,0 +1,186 @@
+/* =========================================================
+   ARCH.WORLD — DESIGN TOKENS v1.1
+   Integrated with existing global design system
+   ========================================================= */
+
+:root {
+
+  /* -------------------------------------------------------
+     TYPOGRAPHY
+     ------------------------------------------------------- */
+
+  --zy-font-latin: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zy-font-persian: "Vazirmatn", "Noto Sans Arabic", sans-serif;
+  --zy-font-arabic: "Noto Sans Arabic", "Vazirmatn", sans-serif;
+
+  --zy-text-xs: 0.75rem;
+  --zy-text-sm: 0.875rem;
+  --zy-text-md: 1rem;
+  --zy-text-lg: 1.25rem;
+  --zy-text-xl: 1.5rem;
+  --zy-text-2xl: 1.875rem;
+  --zy-text-3xl: 2.5rem;
+  --zy-text-4xl: 3.25rem;
+  --zy-text-hero: 4.5rem;
+
+  --zy-weight-regular: 400;
+  --zy-weight-medium: 500;
+  --zy-weight-semibold: 600;
+  --zy-weight-bold: 700;
+
+  --zy-leading-tight: 1.10;
+  --zy-leading-snug: 1.20;
+  --zy-leading-normal: 1.50;
+  --zy-leading-relaxed: 1.70;
+  --zy-leading-loose: 1.85;
+
+  --zy-tracking-tight: -0.02em;
+  --zy-tracking-normal: 0;
+  --zy-tracking-wide: 0.02em;
+
+
+  /* -------------------------------------------------------
+     SPACING
+     ------------------------------------------------------- */
+
+  --zy-space-1: 4px;
+  --zy-space-2: 8px;
+  --zy-space-3: 12px;
+  --zy-space-4: 16px;
+  --zy-space-5: 20px;
+  --zy-space-6: 24px;
+  --zy-space-8: 32px;
+  --zy-space-10: 40px;
+  --zy-space-12: 48px;
+  --zy-space-16: 64px;
+  --zy-space-20: 80px;
+  --zy-space-24: 96px;
+  --zy-space-32: 128px;
+
+
+  /* -------------------------------------------------------
+     GRID / LAYOUT
+     ------------------------------------------------------- */
+
+  --zy-container-max: 1320px;
+  --zy-content-max: 1180px;
+
+  --zy-grid-mobile: 4;
+  --zy-grid-tablet: 8;
+  --zy-grid-desktop: 12;
+
+  --zy-grid-gap-mobile: 16px;
+  --zy-grid-gap-tablet: 24px;
+  --zy-grid-gap-desktop: 32px;
+
+
+  /* -------------------------------------------------------
+     IMAGE RATIOS
+     ------------------------------------------------------- */
+
+  --zy-ratio-competition: 16 / 9;
+  --zy-ratio-project: 4 / 3;
+  --zy-ratio-portrait: 3 / 4;
+  --zy-ratio-square: 1 / 1;
+
+
+  /* -------------------------------------------------------
+     MOTION
+     ------------------------------------------------------- */
+
+  --zy-motion-fast: 180ms;
+  --zy-motion-standard: 350ms;
+  --zy-motion-slow: 650ms;
+  --zy-motion-dramatic: 1000ms;
+
+  --zy-ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --zy-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --zy-hover-y: -4px;
+  --zy-hover-scale: 1.02;
+  --zy-image-hover-scale: 1.04;
+
+
+  /* -------------------------------------------------------
+     EXISTING RADIUS MAPPING
+     ------------------------------------------------------- */
+
+  --zy-radius-sm: var(--radius-xs);
+  --zy-radius-md: var(--radius-sm);
+  --zy-radius-lg: var(--radius-md);
+  --zy-radius-xl: var(--radius-lg);
+  --zy-radius-2xl: var(--radius-xl);
+
+
+  /* -------------------------------------------------------
+     RESPONSIVE PAGE PADDING
+     ------------------------------------------------------- */
+
+  --zy-page-padding-mobile: 24px;
+  --zy-page-padding-tablet: 32px;
+  --zy-page-padding-desktop: 48px;
+}
+
+
+/* =========================================================
+   MOBILE TYPOGRAPHY
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  :root {
+    --zy-text-3xl: 1.875rem;
+    --zy-text-4xl: 2.25rem;
+    --zy-text-hero: 2.625rem;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :root {
+    --zy-motion-fast: 0ms;
+    --zy-motion-standard: 0ms;
+    --zy-motion-slow: 0ms;
+    --zy-motion-dramatic: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ============================================================
+   ARCH.WORLD CORE BRIDGE v1.0
+   Existing ZY tokens now resolve through ARCH.WORLD Core.
+   ============================================================ */
+
+:root {
+  --line: var(--aw-color-line);
+  --surface: var(--aw-color-surface);
+  --surface-muted: var(--aw-color-surface-muted);
+
+  --text: var(--aw-color-text);
+  --text-muted: var(--aw-color-text-muted);
+  --text-soft: var(--aw-color-text-soft);
+
+  --ease: var(--aw-ease-arch);
+
+  --zy-motion-fast: var(--aw-motion-fast);
+  --zy-motion-standard: var(--aw-motion-standard);
+  --zy-motion-slow: var(--aw-motion-slow);
+  --zy-motion-dramatic: var(--aw-motion-dramatic);
+
+  --zy-ease-arch: var(--aw-ease-arch);
+
+  --aw-container-current: var(--aw-container);
+  --aw-content-current: var(--aw-content);
+}

@@ -1,0 +1,1044 @@
+﻿
+  .aw-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-project-card-visual {
+    min-height: 240px;
+  }
+}
+
+/* ARCH.WORLD â€” PROJECT DETAIL V1 */
+
+.aw-project-detail {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.aw-project-detail-inner {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+}
+
+.aw-project-detail-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-project-detail-hero .aw-project-detail-inner {
+  padding: 34px 0 72px;
+}
+
+.aw-project-detail-back {
+  display: inline-flex;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.aw-project-detail-back:hover {
+  color: var(--text);
+}
+
+.aw-project-detail-kicker {
+  margin-top: 58px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aw-project-detail-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 48px;
+  align-items: end;
+  margin-top: 24px;
+}
+
+.aw-project-detail-type {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.aw-project-detail-title-row h1 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(52px, 8vw, 112px);
+  line-height: .92;
+  letter-spacing: -.06em;
+}
+
+.aw-project-detail-title-row p {
+  max-width: 720px;
+  margin: 30px 0 0;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.aw-project-detail-number {
+  align-self: start;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.aw-project-detail-main {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+  padding: 44px 0 110px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 260px;
+  gap: 48px;
+  align-items: start;
+}
+
+.aw-project-detail-visual {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(36,35,33,.035) 25%, transparent 25%) 0 0 / 24px 24px,
+    var(--surface-soft);
+}
+
+.aw-project-detail-visual span {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  max-width: 75%;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+  overflow-wrap: anywhere;
+}
+
+.aw-project-detail-visual strong {
+  display: grid;
+  width: 150px;
+  height: 150px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 38px;
+  letter-spacing: -.06em;
+}
+
+.aw-project-detail-content {
+  display: grid;
+  gap: 0;
+}
+
+.aw-project-detail-section {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 0 42px;
+  margin-bottom: 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-project-detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.aw-project-detail-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.aw-project-detail-section h2 {
+  margin: 0 0 14px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.aw-project-detail-section p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.aw-project-detail-aside {
+  position: sticky;
+  top: 24px;
+  border-top: 1px solid var(--text);
+}
+
+.aw-project-detail-aside > span {
+  display: block;
+  padding: 14px 0 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aw-project-detail-aside > div {
+  display: grid;
+  gap: 7px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.aw-project-detail-aside small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.aw-project-detail-aside strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aw-project-detail-empty {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+  padding: 100px 0;
+}
+
+.aw-project-detail-empty > span {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.aw-project-detail-empty h1 {
+  margin: 24px 0;
+  font-size: clamp(42px, 7vw, 80px);
+}
+
+.aw-project-detail-empty a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+  .aw-project-detail-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  }
+
+  .aw-project-detail-visual {
+    grid-row: span 2;
+  }
+
+  .aw-project-detail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .aw-project-detail-inner,
+  .aw-project-detail-main,
+  .aw-project-detail-empty {
+    width: min(100% - 32px, var(--max-width));
+  }
+
+  .aw-project-detail-hero .aw-project-detail-inner {
+    padding: 24px 0 50px;
+  }
+
+  .aw-project-detail-kicker {
+    margin-top: 40px;
+  }
+
+  .aw-project-detail-title-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .aw-project-detail-title-row h1 {
+    font-size: clamp(48px, 15vw, 76px);
+  }
+
+  .aw-project-detail-main {
+    grid-template-columns: 1fr;
+    padding-top: 28px;
+  }
+
+  .aw-project-detail-visual {
+    position: relative;
+    min-height: 300px;
+  }
+
+  .aw-project-detail-aside {
+    position: static;
+  }
+}
+
+/* ARCH.WORLD â€” IDEAS V1 */
+
+.aw-ideas {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.aw-ideas-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-ideas-hero-inner,
+.aw-ideas-content {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+}
+
+.aw-ideas-hero-inner {
+  padding: 72px 0 64px;
+}
+
+.aw-ideas-kicker {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aw-ideas-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 40px;
+  align-items: end;
+  margin-top: 36px;
+}
+
+.aw-ideas-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.aw-ideas-hero p {
+  max-width: 700px;
+  margin: 28px 0 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.aw-ideas-index {
+  align-self: start;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-align: end;
+}
+
+.aw-ideas-content {
+  padding: 38px 0 100px;
+}
+
+.aw-ideas-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.aw-ideas-filter span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.aw-ideas-filter span.active {
+  border-color: var(--surface-dark);
+  background: var(--surface-dark);
+  color: #fff;
+}
+
+.aw-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.aw-idea-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.aw-idea-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--text);
+}
+
+.aw-idea-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.aw-idea-visual > span {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.aw-idea-symbol {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.aw-idea-symbol i {
+  position: absolute;
+  display: block;
+  width: 90px;
+  height: 90px;
+  border: 1px solid var(--text);
+  transform: rotate(45deg);
+}
+
+.aw-idea-symbol i:nth-child(1) {
+  top: 5px;
+  left: 30px;
+}
+
+.aw-idea-symbol i:nth-child(2) {
+  top: 35px;
+  left: 0;
+}
+
+.aw-idea-symbol i:nth-child(3) {
+  top: 35px;
+  left: 60px;
+}
+
+.aw-idea-body {
+  padding: 24px;
+}
+
+.aw-idea-meta,
+.aw-idea-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-idea-body h2 {
+  margin: 18px 0 10px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.aw-idea-body p {
+  min-height: 54px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aw-idea-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.aw-idea-link {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aw-idea-link span {
+  font-size: 18px;
+}
+
+@media (max-width: 760px) {
+  .aw-ideas-hero-inner,
+  .aw-ideas-content {
+    width: min(100% - 32px, var(--max-width));
+  }
+
+  .aw-ideas-hero-inner {
+    padding: 48px 0 44px;
+  }
+
+  .aw-ideas-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .aw-ideas-index {
+    text-align: start;
+  }
+
+  .aw-ideas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-idea-visual {
+    min-height: 240px;
+  }
+}
+
+/* ARCH.WORLD â€” IDEA DETAIL V1 */
+
+.aw-idea-detail {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.aw-idea-detail-inner,
+.aw-idea-detail-main,
+.aw-related-ideas {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+}
+
+.aw-idea-detail-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-idea-detail-inner {
+  padding: 28px 0 72px;
+}
+
+.aw-idea-back {
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.aw-idea-back:hover {
+  color: var(--text);
+}
+
+.aw-idea-detail-kicker {
+  margin-top: 48px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aw-idea-detail-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 40px;
+  align-items: end;
+  margin-top: 28px;
+}
+
+.aw-idea-detail-category {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.aw-idea-detail-heading h1 {
+  max-width: 900px;
+  margin: 14px 0 22px;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.aw-idea-detail-heading p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.aw-idea-detail-number {
+  align-self: start;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-align: end;
+}
+
+.aw-idea-detail-main {
+  padding: 48px 0 90px;
+}
+
+.aw-idea-detail-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-soft);
+}
+
+.aw-idea-detail-visual > span {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.aw-detail-symbol {
+  position: relative;
+  width: 230px;
+  height: 230px;
+}
+
+.aw-detail-symbol i {
+  position: absolute;
+  display: block;
+  width: 145px;
+  height: 145px;
+  border: 1px solid var(--text);
+  transform: rotate(45deg);
+}
+
+.aw-detail-symbol i:nth-child(1) {
+  top: 5px;
+  left: 43px;
+}
+
+.aw-detail-symbol i:nth-child(2) {
+  top: 48px;
+  left: 0;
+}
+
+.aw-detail-symbol i:nth-child(3) {
+  top: 48px;
+  left: 86px;
+}
+
+.aw-idea-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, .7fr);
+  gap: 80px;
+  margin-top: 70px;
+}
+
+.aw-idea-detail-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.aw-detail-section {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 28px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+
+.aw-detail-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.aw-detail-section h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  letter-spacing: -.02em;
+}
+
+.aw-detail-section p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.aw-idea-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.aw-detail-facts {
+  border-top: 1px solid var(--line);
+}
+
+.aw-detail-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+}
+
+.aw-detail-facts span {
+  color: var(--text-muted);
+}
+
+.aw-detail-facts strong {
+  text-align: end;
+}
+
+.aw-idea-connect {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface-dark);
+  color: #fff;
+}
+
+.aw-idea-connect strong {
+  display: block;
+  font-size: 18px;
+}
+
+.aw-idea-connect p {
+  margin: 12px 0 22px;
+  color: rgba(255,255,255,.65);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.aw-idea-connect button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 7px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.aw-idea-connect button:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.aw-related-ideas {
+  padding: 0 0 100px;
+}
+
+.aw-related-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.aw-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.aw-related-card {
+  position: relative;
+  min-height: 210px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.aw-related-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--text);
+}
+
+.aw-related-card > span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.aw-related-card h3 {
+  margin: 45px 0 10px;
+  font-size: 28px;
+  letter-spacing: -.025em;
+}
+
+.aw-related-card small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.aw-related-card b {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.aw-idea-detail-empty {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+  padding: 120px 0;
+}
+
+.aw-idea-detail-empty h1 {
+  margin: 20px 0 30px;
+  font-size: clamp(40px, 6vw, 72px);
+}
+
+.aw-idea-detail-empty a {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .aw-idea-detail-inner,
+  .aw-idea-detail-main,
+  .aw-related-ideas {
+    width: min(100% - 32px, var(--max-width));
+  }
+
+  .aw-idea-detail-inner {
+    padding-bottom: 48px;
+  }
+
+  .aw-idea-detail-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-idea-detail-number {
+    text-align: start;
+  }
+
+  .aw-idea-detail-heading h1 {
+    font-size: clamp(44px, 14vw, 70px);
+  }
+
+  .aw-idea-detail-visual {
+    min-height: 340px;
+  }
+
+  .aw-idea-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-top: 48px;
+  }
+
+  .aw-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-detail-section {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ARCH.WORLD â€” LAND V1 */
+
+.aw-land {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.aw-land-hero-inner,
+.aw-land-content {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+}
+
+.aw-land-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.aw-land-hero-inner {
+  padding: 72px 0 64px;
+}
+
+.aw-land-kicker {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aw-land-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 40px;
+  align-items: end;
+  margin-top: 36px;
+}
+
+.aw-land-hero h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.aw-land-hero p {
+  max-width: 720px;
+  margin: 28px 0 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.aw-land-index {
+  align-self: start;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-align: end;
+}
+
+.aw-land-content {
+  padding: 38px 0 100px;
+}
+
+.aw-land-filter {
+  display: flex;
+  margin-bottom: 34px;
+}
+
+.aw-land-filter span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--surface-dark);
+  border-radius: 999px;
+  background: var(--surface-dark);
+  color: #fff;
+  font-size: 13px;
+}
+
+.aw-land-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.aw-land-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.aw-land-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--text);
+}
+
+.aw-land-map {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(36,35,33,.08) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, rgba(36,35,33,.08) 50%, transparent 50.5%),
+    var(--surface-soft);
+  background-size: 72px 72px;
+}
+
+.aw-land-map > span {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.aw-land-grid-lines {
+  position: absolute;
+  inset: 22% 18%;
+  border: 1px solid rgba(36,35,33,.35);
+  transform: rotate(-7deg);
+}
+
+.aw-land-grid-lines i {
+  position: absolute;
+  display: block;
+  background: rgba(36,35,33,.18);
+}
+
+.aw-land-grid-lines i:nth-child(1) {
+  top: 0;
+  bottom: 0;
+  left: 32%;
+  width: 1px;
+}
+
+.aw-land-grid-lines i:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  right: 28%;
+  width: 1px;
+}
+
+.aw-land-grid-lines i:nth-child(3) {
+  left: 0;
+  right: 0;
+  top: 42%;
+  height: 1px;
+}
+
+.aw-land-grid-lines i:nth-child(4) {
+  left: 0;
+  right: 0;
+  bottom: 26%;
+  height: 1px;
+}
+
+.aw-land-point {
+  position: absolute;
+  top: 51%;
+  left: 55%;
