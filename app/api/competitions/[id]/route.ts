@@ -24,6 +24,8 @@ export async function GET(
     const competition =
       await prisma.competition.findFirst({
         where: {
+          access: "OPEN",
+          status: { in: [...PUBLIC_STATUSES] },
           OR: [
             {
               id,

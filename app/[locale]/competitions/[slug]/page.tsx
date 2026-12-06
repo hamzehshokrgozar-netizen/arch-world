@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CompetitionRegistrationButton from "@/components/CompetitionRegistrationButton";
+import { prisma } from "@/lib/prisma";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -67,10 +68,6 @@ type ApiCompetition = {
   faqs: unknown[];
 };
 
-type CompetitionResponse = {
-  success: boolean;
-  competition: ApiCompetition;
-};
 
 const translations = {
   fa: {
@@ -245,19 +242,43 @@ export default async function CompetitionDetail({ params }: Props) {
   let competition: ApiCompetition | null = null;
 
   try {
-    const response = await fetch(
-      `http://localhost:3000/api/competitions/${encodeURIComponent(slug)}`,
-      {
-        cache: "no-store",
-      }
-    );
+    const competitionRecord = await prisma.competition.findFirst({
+      where: {
+        slug,
+        access: "OPEN",
+        status: {
+          in: ["PUBLISHED", "REGISTRATION_OPEN", "SUBMISSION_OPEN", "SUBMISSION_CLOSED", "JUDGING", "RESULTS_PUBLISHED"],
+        },
+      },
+      include: {
+        organization: {
+          select: {
+            id: true, name: true, slug: true, logoUrl: true, description: true, website: true, country: true, city: true, verificationStatus: true,
+          },
+        },
+        rules: { orderBy: { sortOrder: "asc" } },
+        timelines: { orderBy: { sortOrder: "asc" } },
+        prizes: { orderBy: { sortOrder: "asc" } },
+        faqs: { orderBy: { sortOrder: "asc" } },
+      },
+    });
 
-    if (response.ok) {
-      const data = (await response.json()) as CompetitionResponse;
-
-      if (data.success && data.competition) {
-        competition = data.competition;
-      }
+    if (competitionRecord) {
+      competition = {
+        ...competitionRecord,
+        entryFee: competitionRecord.entryFee?.toString() ?? null,
+        publishedAt: competitionRecord.publishedAt?.toISOString() ?? null,
+        timelines: competitionRecord.timelines.map((item) => ({
+          ...item,
+          startsAt: item.startsAt?.toISOString() ?? null,
+          endsAt: item.endsAt?.toISOString() ?? null,
+        })),
+        prizes: competitionRecord.prizes.map((item) => ({
+          ...item,
+          amount: item.amount?.toString() ?? null,
+        })),
+        faqs: competitionRecord.faqs,
+      };
     }
   } catch (error) {
     console.error("COMPETITION_DETAIL_FETCH_ERROR", error);
@@ -638,7 +659,7 @@ export default async function CompetitionDetail({ params }: Props) {
                         marginTop: 12,
                       }}
                     >
-                      {prize.amount} {prize.currency}
+                      {String(prize.amount)} {prize.currency}
                     </div>
                   )}
 

@@ -71,6 +71,7 @@ export async function GET(request: Request) {
       searchParams.get("featured");
 
     const where = {
+      access: "OPEN" as const,
       status: {
         in: [
           "PUBLISHED" as const,
