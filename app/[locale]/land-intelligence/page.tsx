@@ -10,7 +10,8 @@ type Report = {
   radiusMeters: number;
   source: string;
   analyzedAt: string;
-  indicators: { roads: number; buildings: number; amenities: number; greenSpaces: number; waterFeatures: number };
+  analysisStatus?: "complete" | "partial";
+  indicators: { roads: number | null; buildings: number | null; amenities: number | null; greenSpaces: number | null; waterFeatures: number | null };
   limitations: string[];
 };
 
@@ -179,8 +180,9 @@ export default function LandIntelligencePage() {
         <h2 style={sectionHeading}>{t.results}</h2>
         {report ? <>
           <p style={{ lineHeight: 1.8, color: "#626b76", marginBottom: 16 }}>{t.location}: {report.location}</p>
+          {report.analysisStatus === "partial" && <p role="status" style={{ padding: 12, marginBottom: 14, borderRadius: 8, background: "#fff8e6", color: "#795b12", lineHeight: 1.8 }}>{locale === "fa" ? "گزارش ناقص است؛ برخی منابع داده موقتاً در دسترس نیستند. خط تیره یعنی داده‌ای دریافت نشده است." : locale === "tr" ? "Rapor kısmi; bazı veri kaynakları geçici olarak kullanılamıyor. Tire, verinin alınamadığını gösterir." : locale === "ar" ? "التقرير جزئي؛ بعض مصادر البيانات غير متاحة مؤقتًا. تشير الشرطة إلى عدم توفر البيانات." : "This report is partial; some data sources are temporarily unavailable. A dash means no data was retrieved."}</p>}
           <div style={{ display: "grid", gap: 10 }}>
-            {metrics.map(([label, value]) => <div key={label} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: 17, border: "1px solid #e2e6ea", borderRadius: 10, background: "#fff" }}><span>{label}</span><strong style={{ fontSize: 22 }}>{value.toLocaleString(locale)}</strong></div>)}
+            {metrics.map(([label, value]) => <div key={label} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: 17, border: "1px solid #e2e6ea", borderRadius: 10, background: "#fff" }}><span>{label}</span><strong style={{ fontSize: 22 }}>{value === null ? "—" : value.toLocaleString(locale)}</strong></div>)}
           </div>
           <h3 style={{ marginTop: 24 }}>{t.limitations}</h3>
           <ul style={{ paddingInlineStart: 22, lineHeight: 1.9, color: "#68717b" }}>{report.limitations.map(item => <li key={item}>{item}</li>)}</ul>
