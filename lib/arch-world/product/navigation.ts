@@ -29,6 +29,7 @@ const ROUTE_BY_PAGE_ID: Readonly<Record<string, string>> = {
   people: "/people",
   organizations: "/organizers",
   events: "/challenges",
+  "land-intelligence": "/land-intelligence",
 };
 
 const AXIS_LABELS: Record<ProductLocale, Record<string, string>> = {
@@ -68,6 +69,7 @@ const PAGE_LABELS: Record<ProductLocale, Record<string, string>> = {
     people: "افراد",
     organizations: "سازمان‌ها",
     events: "رویدادها و چالش‌ها",
+    "land-intelligence": "هوش زمین",
   },
   en: {
     project: "Create project",
@@ -82,6 +84,7 @@ const PAGE_LABELS: Record<ProductLocale, Record<string, string>> = {
     people: "People",
     organizations: "Organizations",
     events: "Events and challenges",
+    "land-intelligence": "Land Intelligence",
   },
   tr: {
     project: "Proje oluştur",
@@ -96,6 +99,7 @@ const PAGE_LABELS: Record<ProductLocale, Record<string, string>> = {
     people: "Kişiler",
     organizations: "Kuruluşlar",
     events: "Etkinlikler ve yarışmalar",
+    "land-intelligence": "Arazi Zekâsı",
   },
   ar: {
     project: "إنشاء مشروع",
@@ -110,6 +114,7 @@ const PAGE_LABELS: Record<ProductLocale, Record<string, string>> = {
     people: "الأشخاص",
     organizations: "المؤسسات",
     events: "الفعاليات والتحديات",
+    "land-intelligence": "ذكاء الأراضي",
   },
 };
 

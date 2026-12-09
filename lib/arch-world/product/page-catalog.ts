@@ -156,6 +156,13 @@ export const PRODUCT_AXES = [
         operations: ["search", "filter", "save", "apply", "share"]
       },
       {
+        id: "land-intelligence",
+        title: "Land Intelligence",
+        route: "/land-intelligence",
+        workflows: ["coordinate-entry", "map-preview", "context-analysis", "report-generation"],
+        operations: ["geocode", "analyze-context", "export-report"]
+      },
+      {
         id: "places",
         title: "Places & Regions",
         route: "/discover/places",
