@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { landIntelligenceAgent, architectureAgent, competitionAgent, researchAgent, agentDirectory } from "@/lib/arch-world/ai/agents";
 import { prisma } from "@/lib/prisma";
+import { archWorldModelConfig } from "@/lib/arch-world/ai/model";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,13 +42,17 @@ type AgentId = keyof typeof agents;
 export async function GET() {
   return NextResponse.json({
     agents: agentDirectory,
-    configured: true,
-    model: process.env.ARCH_WORLD_AI_MODEL || "qwen2.5:1.5b",
+    configured: archWorldModelConfig.configured,
+    provider: archWorldModelConfig.provider,
+    model: archWorldModelConfig.model,
   }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
   try {
+    if (!archWorldModelConfig.configured) {
+      return NextResponse.json({ error: "AI_PROVIDER_NOT_CONFIGURED", message: "The hosted AI provider API key is not configured." }, { status: 503 });
+    }
     const session = await getActiveSession(request);
     if (!session) {
       return NextResponse.json({ error: "AUTHENTICATION_REQUIRED" }, { status: 401 });
