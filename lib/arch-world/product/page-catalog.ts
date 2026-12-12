@@ -163,6 +163,19 @@ export const PRODUCT_AXES = [
         operations: ["geocode", "analyze-context", "export-report"]
       },
       {
+        id: "services",
+        title: "Platform Services",
+        route: "/services",
+        workflows: ["service-discovery", "service-overview", "service-launch"],
+        operations: ["discover", "open", "launch"]
+      },
+      {
+        id: "rahyar",
+        title: "RAHYAR — Urban Intelligence",
+        route: "/services/rahyar",
+        workflows: ["urban-dashboard", "mobility-overview", "parking-management", "urban-analysis"],
+        operations: ["view", "launch", "analyze"]
+      },      {
         id: "places",
         title: "Places & Regions",
         route: "/discover/places",
