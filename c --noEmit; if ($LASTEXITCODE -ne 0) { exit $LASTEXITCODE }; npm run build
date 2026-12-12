@@ -1,0 +1,1068 @@
+warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'prisma/schema.prisma', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/.env.example b/.env.example[m
+[1mindex ee23daa..6462ee8 100644[m
+[1m--- a/.env.example[m
+[1m+++ b/.env.example[m
+[36m@@ -2,3 +2,6 @@[m
+ # Replace placeholders in your deployment environment.[m
+ # Never commit real credentials.[m
+ DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE_NAME?schema=public"[m
+[32m+[m
+[32m+[m[32m# Standalone RAHYAR service URL (local: http://localhost:3001)[m
+[32m+[m[32mRAHYAR_APP_URL=[m
+[1mdiff --git a/package.json b/package.json[m
+[1mindex f2c0458..185c953 100644[m
+[1m--- a/package.json[m
+[1m+++ b/package.json[m
+[36m@@ -9,11 +9,15 @@[m
+     "lint": "eslint ."[m
+   },[m
+   "dependencies": {[m
+[32m+[m[32m    "@ai-sdk/openai-compatible": "^3.0.105",[m
+[32m+[m[32m    "@mastra/core": "^1.88.0",[m
+     "@prisma/client": "^6.15.0",[m
+     "lucide-react": "^0.468.0",[m
+     "next": "16.3.3",[m
+[32m+[m[32m    "pg": "^8.23.1",[m
+     "react": "19.2.0",[m
+[31m-    "react-dom": "19.2.0"[m
+[32m+[m[32m    "react-dom": "19.2.0",[m
+[32m+[m[32m    "zod": "^4.6.7"[m
+   },[m
+   "devDependencies": {[m
+     "@types/node": "^22.10.0",[m
+[1mdiff --git a/prisma/schema.prisma b/prisma/schema.prisma[m
+[1mindex 5fa7816..5a9191c 100644[m
+[1m--- a/prisma/schema.prisma[m
+[1m+++ b/prisma/schema.prisma[m
+[36m@@ -267,12 +267,13 @@[m [mmodel User {[m
+   profile             Profile?[m
+   professionalProfile ProfessionalProfile?[m
+ [m
+[31m-  ideas    Idea[][m
+[31m-  accounts Account[][m
+[31m-  sessions Session[][m
+[32m+[m[32m  ideas              Idea[][m
+[32m+[m[32m  agentConversations AgentConversation[][m
+[32m+[m[32m  accounts           Account[][m
+[32m+[m[32m  sessions           Session[][m
+ [m
+[31m-  roleAssignments      UserRoleAssignment[][m
+[31m-  verificationRequests VerificationRequest[][m
+[32m+[m[32m  roleAssignments       UserRoleAssignment[][m
+[32m+[m[32m  verificationRequests  VerificationRequest[][m
+   reviewedVerifications VerificationRequest[] @relation("VerificationReviewer")[m
+ [m
+   organizationMemberships OrganizationMember[][m
+[36m@@ -338,31 +339,31 @@[m [mmodel VerificationToken {[m
+ // ============================================================[m
+ [m
+ model Profile {[m
+[31m-  id          String   @id @default(cuid())[m
+[31m-  userId      String   @unique[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String @unique[m
+ [m
+[31m-  username    String?  @unique[m
+[32m+[m[32m  username    String? @unique[m
+   displayName String?[m
+   headline    String?[m
+ [m
+[31m-  firstName   String?[m
+[31m-  lastName    String?[m
+[31m-  avatarUrl   String?[m
+[31m-  bio         String?  @db.Text[m
+[32m+[m[32m  firstName String?[m
+[32m+[m[32m  lastName  String?[m
+[32m+[m[32m  avatarUrl String?[m
+[32m+[m[32m  bio       String? @db.Text[m
+ [m
+[31m-  country     String?[m
+[31m-  city        String?[m
+[32m+[m[32m  country String?[m
+[32m+[m[32m  city    String?[m
+ [m
+[31m-  website     String?[m
+[31m-  instagram   String?[m
+[31m-  linkedin    String?[m
+[32m+[m[32m  website   String?[m
+[32m+[m[32m  instagram String?[m
+[32m+[m[32m  linkedin  String?[m
+ [m
+[31m-  education   String?  @db.Text[m
+[31m-  experience  String?  @db.Text[m
+[31m-  skills      String[] @default([])[m
+[32m+[m[32m  education  String?  @db.Text[m
+[32m+[m[32m  experience String?  @db.Text[m
+[32m+[m[32m  skills     String[] @default([])[m
+ [m
+[31m-  createdAt   DateTime @default(now())[m
+[31m-  updatedAt   DateTime @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -375,22 +376,22 @@[m [mmodel Profile {[m
+ // ============================================================[m
+ [m
+ model ProfessionalProfile {[m
+[31m-  id                 String                        @id @default(cuid())[m
+[31m-  userId             String                        @unique[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String @unique[m
+ [m
+[31m-  professionalTitle  String?[m
+[31m-  summary            String?                       @db.Text[m
+[31m-  yearsOfExperience  Int?[m
+[32m+[m[32m  professionalTitle String?[m
+[32m+[m[32m  summary           String? @db.Text[m
+[32m+[m[32m  yearsOfExperience Int?[m
+ [m
+[31m-  verificationStatus VerificationStatus            @default(PENDING)[m
+[32m+[m[32m  verificationStatus VerificationStatus             @default(PENDING)[m
+   verificationLevel  ProfessionalVerificationLevel?[m
+   verifiedAt         DateTime?[m
+[31m-  verificationNote   String?                       @db.Text[m
+[32m+[m[32m  verificationNote   String?                        @db.Text[m
+ [m
+[31m-  createdAt          DateTime                      @default(now())[m
+[31m-  updatedAt          DateTime                      @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+[31m-  user                 User                    @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+[32m+[m[32m  user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+   roles                ProfessionalProfileRole[][m
+   skills               ProfessionalSkill[][m
+[36m@@ -405,10 +406,10 @@[m [mmodel ProfessionalProfile {[m
+ }[m
+ [m
+ model ProfessionalProfileRole {[m
+[31m-  id                    String             @id @default(cuid())[m
+[32m+[m[32m  id                    String           @id @default(cuid())[m
+   professionalProfileId String[m
+   role                  ProfessionalRole[m
+[31m-  isPrimary             Boolean            @default(false)[m
+[32m+[m[32m  isPrimary             Boolean          @default(false)[m
+ [m
+   professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -417,7 +418,7 @@[m [mmodel ProfessionalProfileRole {[m
+ }[m
+ [m
+ model ProfessionalSkill {[m
+[31m-  id                    String             @id @default(cuid())[m
+[32m+[m[32m  id                    String @id @default(cuid())[m
+   professionalProfileId String[m
+   name                  String[m
+   level                 Int?[m
+[36m@@ -429,18 +430,18 @@[m [mmodel ProfessionalSkill {[m
+ }[m
+ [m
+ model ProfessionalEducation {[m
+[31m-  id                    String   @id @default(cuid())[m
+[32m+[m[32m  id                    String @id @default(cuid())[m
+   professionalProfileId String[m
+ [m
+[31m-  institution           String[m
+[31m-  degree                String?[m
+[31m-  field                 String?[m
+[32m+[m[32m  institution String[m
+[32m+[m[32m  degree      String?[m
+[32m+[m[32m  field       String?[m
+ [m
+[31m-  startYear             Int?[m
+[31m-  endYear               Int?[m
+[32m+[m[32m  startYear Int?[m
+[32m+[m[32m  endYear   Int?[m
+ [m
+[31m-  description           String?  @db.Text[m
+[31m-  sortOrder             Int      @default(0)[m
+[32m+[m[32m  description String? @db.Text[m
+[32m+[m[32m  sortOrder   Int     @default(0)[m
+ [m
+   professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -448,19 +449,19 @@[m [mmodel ProfessionalEducation {[m
+ }[m
+ [m
+ model ProfessionalExperience {[m
+[31m-  id                    String   @id @default(cuid())[m
+[32m+[m[32m  id                    String @id @default(cuid())[m
+   professionalProfileId String[m
+ [m
+[31m-  organization          String[m
+[31m-  position              String?[m
+[31m-  location              String?[m
+[32m+[m[32m  organization String[m
+[32m+[m[32m  position     String?[m
+[32m+[m[32m  location     String?[m
+ [m
+[31m-  startDate             DateTime?[m
+[31m-  endDate               DateTime?[m
+[31m-  isCurrent             Boolean  @default(false)[m
+[32m+[m[32m  startDate DateTime?[m
+[32m+[m[32m  endDate   DateTime?[m
+[32m+[m[32m  isCurrent Boolean   @default(false)[m
+ [m
+[31m-  description           String?   @db.Text[m
+[31m-  sortOrder             Int       @default(0)[m
+[32m+[m[32m  description String? @db.Text[m
+[32m+[m[32m  sortOrder   Int     @default(0)[m
+ [m
+   professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -469,12 +470,12 @@[m [mmodel ProfessionalExperience {[m
+ }[m
+ [m
+ model ProfessionalLink {[m
+[31m-  id                    String   @id @default(cuid())[m
+[32m+[m[32m  id                    String @id @default(cuid())[m
+   professionalProfileId String[m
+ [m
+[31m-  label                 String[m
+[31m-  url                   String[m
+[31m-  sortOrder             Int      @default(0)[m
+[32m+[m[32m  label     String[m
+[32m+[m[32m  url       String[m
+[32m+[m[32m  sortOrder Int    @default(0)[m
+ [m
+   professionalProfile ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -502,24 +503,24 @@[m [mmodel UserRoleAssignment {[m
+ // ============================================================[m
+ [m
+ model VerificationRequest {[m
+[31m-  id                    String                     @id @default(cuid())[m
+[31m-  userId                String[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String[m
+ [m
+   professionalProfileId String?[m
+   entityType            VerificationEntityType[m
+ [m
+[31m-  status                VerificationRequestStatus  @default(PENDING)[m
+[32m+[m[32m  status VerificationRequestStatus @default(PENDING)[m
+ [m
+[31m-  requestedLevel        ProfessionalVerificationLevel?[m
+[32m+[m[32m  requestedLevel ProfessionalVerificationLevel?[m
+ [m
+[31m-  submittedAt           DateTime                   @default(now())[m
+[31m-  reviewedAt            DateTime?[m
+[32m+[m[32m  submittedAt DateTime  @default(now())[m
+[32m+[m[32m  reviewedAt  DateTime?[m
+ [m
+[31m-  reviewerId            String?[m
+[31m-  reviewerNote          String?                    @db.Text[m
+[32m+[m[32m  reviewerId   String?[m
+[32m+[m[32m  reviewerNote String? @db.Text[m
+ [m
+[31m-  createdAt             DateTime                   @default(now())[m
+[31m-  updatedAt             DateTime                   @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -538,29 +539,29 @@[m [mmodel VerificationRequest {[m
+ // ============================================================[m
+ [m
+ model Organization {[m
+[31m-  id                 String             @id @default(cuid())[m
+[31m-  ownerId            String[m
+[32m+[m[32m  id      String @id @default(cuid())[m
+[32m+[m[32m  ownerId String[m
+ [m
+[31m-  name               String[m
+[31m-  slug               String             @unique[m
+[32m+[m[32m  name String[m
+[32m+[m[32m  slug String @unique[m
+ [m
+[31m-  logoUrl            String?[m
+[31m-  description        String?            @db.Text[m
+[31m-  website            String?[m
+[32m+[m[32m  logoUrl     String?[m
+[32m+[m[32m  description String? @db.Text[m
+[32m+[m[32m  website     String?[m
+ [m
+[31m-  country            String?[m
+[31m-  city               String?[m
+[31m-  contactEmail       String?[m
+[32m+[m[32m  country      String?[m
+[32m+[m[32m  city         String?[m
+[32m+[m[32m  contactEmail String?[m
+ [m
+[31m-  type               OrganizationType[m
+[32m+[m[32m  type OrganizationType[m
+ [m
+   verificationStatus VerificationStatus @default(PENDING)[m
+   verifiedAt         DateTime?[m
+ [m
+[31m-  createdAt          DateTime           @default(now())[m
+[31m-  updatedAt          DateTime           @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+[31m-  owner        User                 @relation("OrganizationOwner", fields: [ownerId], references: [id])[m
+[32m+[m[32m  owner User @relation("OrganizationOwner", fields: [ownerId], references: [id])[m
+ [m
+   members      OrganizationMember[][m
+   competitions Competition[][m
+[36m@@ -571,13 +572,13 @@[m [mmodel Organization {[m
+ }[m
+ [m
+ model OrganizationMember {[m
+[31m-  id             String   @id @default(cuid())[m
+[32m+[m[32m  id             String @id @default(cuid())[m
+   organizationId String[m
+   userId         String[m
+ [m
+[31m-  role           String[m
+[32m+[m[32m  role String[m
+ [m
+[31m-  createdAt      DateTime @default(now())[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+ [m
+   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -592,18 +593,18 @@[m [mmodel OrganizationMember {[m
+ // ============================================================[m
+ [m
+ model Idea {[m
+[31m-  id          String     @id @default(cuid())[m
+[31m-  userId      String[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String[m
+ [m
+   title       String[m
+[31m-  description String     @db.Text[m
+[32m+[m[32m  description String  @db.Text[m
+   category    String[m
+   location    String?[m
+ [m
+[31m-  status      IdeaStatus @default(PUBLISHED)[m
+[32m+[m[32m  status IdeaStatus @default(PUBLISHED)[m
+ [m
+[31m-  createdAt   DateTime   @default(now())[m
+[31m-  updatedAt   DateTime   @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -618,55 +619,55 @@[m [mmodel Idea {[m
+ // ============================================================[m
+ [m
+ model Competition {[m
+[31m-  id                String            @id @default(cuid())[m
+[31m-  organizationId    String[m
+[32m+[m[32m  id             String @id @default(cuid())[m
+[32m+[m[32m  organizationId String[m
+ [m
+[31m-  title             String[m
+[31m-  slug              String            @unique[m
+[31m-  shortDescription  String?[m
+[31m-  description       String?           @db.Text[m
+[31m-  coverImageUrl     String?[m
+[32m+[m[32m  title            String[m
+[32m+[m[32m  slug             String  @unique[m
+[32m+[m[32m  shortDescription String?[m
+[32m+[m[32m  description      String? @db.Text[m
+[32m+[m[32m  coverImageUrl    String?[m
+ [m
+   category          CompetitionType[m
+   participationType ParticipationType[m
+   access            CompetitionAccess @default(OPEN)[m
+ [m
+[31m-  location          String?[m
+[31m-  country           String?[m
+[32m+[m[32m  location String?[m
+[32m+[m[32m  country  String?[m
+ [m
+[31m-  status            CompetitionStatus @default(DRAFT)[m
+[32m+[m[32m  status CompetitionStatus @default(DRAFT)[m
+ [m
+[31m-  isFree            Boolean           @default(true)[m
+[31m-  entryFee          Decimal?          @db.Decimal(12, 2)[m
+[31m-  currency          String            @default("IRR")[m
+[32m+[m[32m  isFree   Boolean  @default(true)[m
+[32m+[m[32m  entryFee Decimal? @db.Decimal(12, 2)[m
+[32m+[m[32m  currency String   @default("IRR")[m
+ [m
+[31m-  featured          Boolean           @default(false)[m
+[31m-  publishedAt       DateTime?[m
+[32m+[m[32m  featured    Boolean   @default(false)[m
+[32m+[m[32m  publishedAt DateTime?[m
+ [m
+[31m-  createdAt         DateTime          @default(now())[m
+[31m-  updatedAt         DateTime          @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+[31m-  organization  Organization          @relation(fields: [organizationId], references: [id])[m
+[32m+[m[32m  organization Organization @relation(fields: [organizationId], references: [id])[m
+ [m
+[31m-  rules         CompetitionRule[][m
+[31m-  timelines     CompetitionTimeline[][m
+[31m-  prizes        CompetitionPrize[][m
+[31m-  faqs          CompetitionFaq[][m
+[32m+[m[32m  rules     CompetitionRule[][m
+[32m+[m[32m  timelines CompetitionTimeline[][m
+[32m+[m[32m  prizes    CompetitionPrize[][m
+[32m+[m[32m  faqs      CompetitionFaq[][m
+ [m
+   registrations Registration[][m
+   teams         Team[][m
+   submissions   Submission[][m
+ [m
+[31m-  jury          CompetitionJury[][m
+[31m-  rubric        EvaluationRubric?[m
+[31m-  results       Result[][m
+[31m-  awards        Award[][m
+[32m+[m[32m  jury    CompetitionJury[][m
+[32m+[m[32m  rubric  EvaluationRubric?[m
+[32m+[m[32m  results Result[][m
+[32m+[m[32m  awards  Award[][m
+ [m
+[31m-  payments      Payment[][m
+[31m-  certificates  Certificate[][m
+[31m-  reports       Report[][m
+[31m-  auditLogs     AuditLog[][m
+[31m-  evaluations   Evaluation[][m
+[32m+[m[32m  payments     Payment[][m
+[32m+[m[32m  certificates Certificate[][m
+[32m+[m[32m  reports      Report[][m
+[32m+[m[32m  auditLogs    AuditLog[][m
+[32m+[m[32m  evaluations  Evaluation[][m
+ [m
+   @@index([organizationId])[m
+   @@index([status])[m
+[36m@@ -682,9 +683,9 @@[m [mmodel CompetitionRule {[m
+   id            String @id @default(cuid())[m
+   competitionId String[m
+ [m
+[31m-  title         String[m
+[31m-  content       String @db.Text[m
+[31m-  sortOrder     Int    @default(0)[m
+[32m+[m[32m  title     String[m
+[32m+[m[32m  content   String @db.Text[m
+[32m+[m[32m  sortOrder Int    @default(0)[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -692,16 +693,16 @@[m [mmodel CompetitionRule {[m
+ }[m
+ [m
+ model CompetitionTimeline {[m
+[31m-  id            String    @id @default(cuid())[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+   competitionId String[m
+ [m
+[31m-  title         String[m
+[31m-  description   String?   @db.Text[m
+[32m+[m[32m  title       String[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  startsAt      DateTime?[m
+[31m-  endsAt        DateTime?[m
+[32m+[m[32m  startsAt DateTime?[m
+[32m+[m[32m  endsAt   DateTime?[m
+ [m
+[31m-  sortOrder     Int       @default(0)[m
+[32m+[m[32m  sortOrder Int @default(0)[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -710,16 +711,16 @@[m [mmodel CompetitionTimeline {[m
+ }[m
+ [m
+ model CompetitionPrize {[m
+[31m-  id            String   @id @default(cuid())[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+   competitionId String[m
+ [m
+[31m-  title         String[m
+[31m-  description   String?  @db.Text[m
+[32m+[m[32m  title       String[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  amount        Decimal? @db.Decimal(12, 2)[m
+[31m-  currency      String   @default("IRR")[m
+[32m+[m[32m  amount   Decimal? @db.Decimal(12, 2)[m
+[32m+[m[32m  currency String   @default("IRR")[m
+ [m
+[31m-  sortOrder     Int      @default(0)[m
+[32m+[m[32m  sortOrder Int @default(0)[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -730,9 +731,9 @@[m [mmodel CompetitionFaq {[m
+   id            String @id @default(cuid())[m
+   competitionId String[m
+ [m
+[31m-  question      String[m
+[31m-  answer        String @db.Text[m
+[31m-  sortOrder     Int    @default(0)[m
+[32m+[m[32m  question  String[m
+[32m+[m[32m  answer    String @db.Text[m
+[32m+[m[32m  sortOrder Int    @default(0)[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -744,19 +745,19 @@[m [mmodel CompetitionFaq {[m
+ // ============================================================[m
+ [m
+ model Registration {[m
+[31m-  id              String             @id @default(cuid())[m
+[31m-  competitionId   String[m
+[31m-  userId          String[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+[32m+[m[32m  competitionId String[m
+[32m+[m[32m  userId        String[m
+ [m
+[31m-  teamId          String?[m
+[32m+[m[32m  teamId String?[m
+ [m
+[31m-  participantCode String             @unique[m
+[32m+[m[32m  participantCode String @unique[m
+ [m
+[31m-  status          RegistrationStatus @default(PENDING)[m
+[31m-  paymentStatus   PaymentStatus      @default(PENDING)[m
+[32m+[m[32m  status        RegistrationStatus @default(PENDING)[m
+[32m+[m[32m  paymentStatus PaymentStatus      @default(PENDING)[m
+ [m
+[31m-  registeredAt    DateTime           @default(now())[m
+[31m-  confirmedAt     DateTime?[m
+[32m+[m[32m  registeredAt DateTime  @default(now())[m
+[32m+[m[32m  confirmedAt  DateTime?[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -775,14 +776,14 @@[m [mmodel Registration {[m
+ }[m
+ [m
+ model Team {[m
+[31m-  id            String   @id @default(cuid())[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+   competitionId String[m
+   createdById   String[m
+ [m
+[31m-  name          String[m
+[32m+[m[32m  name String[m
+ [m
+[31m-  createdAt     DateTime @default(now())[m
+[31m-  updatedAt     DateTime @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -798,9 +799,9 @@[m [mmodel Team {[m
+ }[m
+ [m
+ model TeamMember {[m
+[31m-  id       String   @id @default(cuid())[m
+[31m-  teamId   String[m
+[31m-  userId   String[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  teamId String[m
+[32m+[m[32m  userId String[m
+ [m
+   role     String?[m
+   joinedAt DateTime @default(now())[m
+[36m@@ -818,27 +819,27 @@[m [mmodel TeamMember {[m
+ // ============================================================[m
+ [m
+ model Submission {[m
+[31m-  id             String           @id @default(cuid())[m
+[31m-  competitionId  String[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+[32m+[m[32m  competitionId String[m
+ [m
+   registrationId String?[m
+   teamId         String?[m
+ [m
+[31m-  submissionCode String           @unique[m
+[32m+[m[32m  submissionCode String @unique[m
+ [m
+[31m-  title          String[m
+[31m-  description    String?          @db.Text[m
+[32m+[m[32m  title       String[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  status         SubmissionStatus @default(DRAFT)[m
+[32m+[m[32m  status SubmissionStatus @default(DRAFT)[m
+ [m
+[31m-  version        Int              @default(1)[m
+[31m-  isAnonymous    Boolean          @default(true)[m
+[32m+[m[32m  version     Int     @default(1)[m
+[32m+[m[32m  isAnonymous Boolean @default(true)[m
+ [m
+[31m-  submittedAt    DateTime?[m
+[31m-  lockedAt       DateTime?[m
+[32m+[m[32m  submittedAt DateTime?[m
+[32m+[m[32m  lockedAt    DateTime?[m
+ [m
+[31m-  createdAt      DateTime         @default(now())[m
+[31m-  updatedAt      DateTime         @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -849,11 +850,11 @@[m [mmodel Submission {[m
+   files         SubmissionFile[][m
+   juryConflicts JuryConflict[][m
+ [m
+[31m-  result        Result?[m
+[31m-  awards        Award[][m
+[31m-  reports       Report[][m
+[31m-  auditLogs     AuditLog[][m
+[31m-  evaluations   Evaluation[][m
+[32m+[m[32m  result      Result?[m
+[32m+[m[32m  awards      Award[][m
+[32m+[m[32m  reports     Report[][m
+[32m+[m[32m  auditLogs   AuditLog[][m
+[32m+[m[32m  evaluations Evaluation[][m
+ [m
+   @@index([competitionId, status])[m
+   @@index([registrationId])[m
+[36m@@ -862,21 +863,21 @@[m [mmodel Submission {[m
+ }[m
+ [m
+ model SubmissionFile {[m
+[31m-  id           String   @id @default(cuid())[m
+[32m+[m[32m  id           String @id @default(cuid())[m
+   submissionId String[m
+ [m
+[31m-  fileType     FileType[m
+[31m-  fileName     String[m
+[32m+[m[32m  fileType FileType[m
+[32m+[m[32m  fileName String[m
+ [m
+[31m-  storageKey   String[m
+[31m-  storageUrl   String?[m
+[32m+[m[32m  storageKey String[m
+[32m+[m[32m  storageUrl String?[m
+ [m
+[31m-  mimeType     String?[m
+[31m-  sizeBytes    BigInt?[m
+[31m-  checksum     String?[m
+[32m+[m[32m  mimeType  String?[m
+[32m+[m[32m  sizeBytes BigInt?[m
+[32m+[m[32m  checksum  String?[m
+ [m
+[31m-  sortOrder    Int      @default(0)[m
+[31m-  createdAt    DateTime @default(now())[m
+[32m+[m[32m  sortOrder Int      @default(0)[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+ [m
+   submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -888,19 +889,19 @@[m [mmodel SubmissionFile {[m
+ // ============================================================[m
+ [m
+ model JuryMember {[m
+[31m-  id                 String             @id @default(cuid())[m
+[31m-  userId             String             @unique[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String @unique[m
+ [m
+[31m-  expertise          String?            @db.Text[m
+[31m-  bio                String?            @db.Text[m
+[32m+[m[32m  expertise String? @db.Text[m
+[32m+[m[32m  bio       String? @db.Text[m
+ [m
+   verificationStatus VerificationStatus @default(PENDING)[m
+   verifiedAt         DateTime?[m
+ [m
+[31m-  createdAt          DateTime           @default(now())[m
+[31m-  updatedAt          DateTime           @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+[31m-  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+[32m+[m[32m  user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+   competitions CompetitionJury[][m
+   conflicts    JuryConflict[][m
+[36m@@ -910,14 +911,14 @@[m [mmodel JuryMember {[m
+ }[m
+ [m
+ model CompetitionJury {[m
+[31m-  id            String               @id @default(cuid())[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+   competitionId String[m
+   juryId        String[m
+ [m
+[31m-  status        JuryInvitationStatus @default(PENDING)[m
+[32m+[m[32m  status JuryInvitationStatus @default(PENDING)[m
+ [m
+[31m-  invitedAt     DateTime             @default(now())[m
+[31m-  respondedAt   DateTime?[m
+[32m+[m[32m  invitedAt   DateTime  @default(now())[m
+[32m+[m[32m  respondedAt DateTime?[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -928,15 +929,15 @@[m [mmodel CompetitionJury {[m
+ }[m
+ [m
+ model JuryConflict {[m
+[31m-  id            String         @id @default(cuid())[m
+[32m+[m[32m  id            String  @id @default(cuid())[m
+   competitionId String[m
+   juryId        String[m
+   submissionId  String?[m
+ [m
+[31m-  status        ConflictStatus[m
+[32m+[m[32m  status ConflictStatus[m
+ [m
+[31m-  reason        String?        @db.Text[m
+[31m-  createdAt     DateTime       @default(now())[m
+[32m+[m[32m  reason    String?  @db.Text[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+ [m
+   jury JuryMember @relation(fields: [juryId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -951,16 +952,16 @@[m [mmodel JuryConflict {[m
+ // ============================================================[m
+ [m
+ model EvaluationRubric {[m
+[31m-  id            String   @id @default(cuid())[m
+[31m-  competitionId String   @unique[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+[32m+[m[32m  competitionId String @unique[m
+ [m
+[31m-  title         String[m
+[31m-  description   String?  @db.Text[m
+[32m+[m[32m  title       String[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  maxScore      Decimal  @default(100) @db.Decimal(5, 2)[m
+[32m+[m[32m  maxScore Decimal @default(100) @db.Decimal(5, 2)[m
+ [m
+[31m-  createdAt     DateTime @default(now())[m
+[31m-  updatedAt     DateTime @updatedAt[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+[32m+[m[32m  updatedAt DateTime @updatedAt[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -968,16 +969,16 @@[m [mmodel EvaluationRubric {[m
+ }[m
+ [m
+ model EvaluationCriterion {[m
+[31m-  id          String  @id @default(cuid())[m
+[31m-  rubricId    String[m
+[32m+[m[32m  id       String @id @default(cuid())[m
+[32m+[m[32m  rubricId String[m
+ [m
+   title       String[m
+   description String? @db.Text[m
+ [m
+[31m-  weight      Decimal @db.Decimal(6, 3)[m
+[31m-  maxScore    Decimal @default(100) @db.Decimal(5, 2)[m
+[32m+[m[32m  weight   Decimal @db.Decimal(6, 3)[m
+[32m+[m[32m  maxScore Decimal @default(100) @db.Decimal(5, 2)[m
+ [m
+[31m-  sortOrder   Int     @default(0)[m
+[32m+[m[32m  sortOrder Int @default(0)[m
+ [m
+   rubric EvaluationRubric @relation(fields: [rubricId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -987,20 +988,20 @@[m [mmodel EvaluationCriterion {[m
+ }[m
+ [m
+ model Evaluation {[m
+[31m-  id            String           @id @default(cuid())[m
+[32m+[m[32m  id String @id @default(cuid())[m
+ [m
+   competitionId String[m
+   submissionId  String[m
+   juryId        String[m
+ [m
+[31m-  status        EvaluationStatus @default(PENDING)[m
+[32m+[m[32m  status EvaluationStatus @default(PENDING)[m
+ [m
+[31m-  totalScore    Decimal?         @db.Decimal(8, 3)[m
+[31m-  comment       String?          @db.Text[m
+[32m+[m[32m  totalScore Decimal? @db.Decimal(8, 3)[m
+[32m+[m[32m  comment    String?  @db.Text[m
+ [m
+[31m-  startedAt     DateTime?[m
+[31m-  submittedAt   DateTime?[m
+[31m-  lockedAt      DateTime?[m
+[32m+[m[32m  startedAt   DateTime?[m
+[32m+[m[32m  submittedAt DateTime?[m
+[32m+[m[32m  lockedAt    DateTime?[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -1016,12 +1017,12 @@[m [mmodel Evaluation {[m
+ }[m
+ [m
+ model EvaluationScore {[m
+[31m-  id           String  @id @default(cuid())[m
+[32m+[m[32m  id           String @id @default(cuid())[m
+   evaluationId String[m
+   criterionId  String[m
+ [m
+[31m-  score        Decimal @db.Decimal(8, 3)[m
+[31m-  comment      String? @db.Text[m
+[32m+[m[32m  score   Decimal @db.Decimal(8, 3)[m
+[32m+[m[32m  comment String? @db.Text[m
+ [m
+   evaluation Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -1036,18 +1037,18 @@[m [mmodel EvaluationScore {[m
+ // ============================================================[m
+ [m
+ model Result {[m
+[31m-  id            String    @id @default(cuid())[m
+[32m+[m[32m  id            String @id @default(cuid())[m
+   competitionId String[m
+ [m
+[31m-  submissionId  String    @unique[m
+[32m+[m[32m  submissionId String @unique[m
+ [m
+[31m-  rank          Int?[m
+[31m-  totalScore    Decimal?  @db.Decimal(8, 3)[m
+[32m+[m[32m  rank       Int?[m
+[32m+[m[32m  totalScore Decimal? @db.Decimal(8, 3)[m
+ [m
+[31m-  juryComment   String?   @db.Text[m
+[32m+[m[32m  juryComment String? @db.Text[m
+ [m
+[31m-  publishedAt   DateTime?[m
+[31m-  createdAt     DateTime  @default(now())[m
+[32m+[m[32m  publishedAt DateTime?[m
+[32m+[m[32m  createdAt   DateTime  @default(now())[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -1057,19 +1058,19 @@[m [mmodel Result {[m
+ }[m
+ [m
+ model Award {[m
+[31m-  id            String          @id @default(cuid())[m
+[32m+[m[32m  id            String  @id @default(cuid())[m
+   competitionId String[m
+   submissionId  String?[m
+ [m
+[31m-  title         String[m
+[31m-  type          ResultAwardType[m
+[32m+[m[32m  title String[m
+[32m+[m[32m  type  ResultAwardType[m
+ [m
+[31m-  amount        Decimal?        @db.Decimal(12, 2)[m
+[31m-  currency      String          @default("IRR")[m
+[32m+[m[32m  amount   Decimal? @db.Decimal(12, 2)[m
+[32m+[m[32m  currency String   @default("IRR")[m
+ [m
+[31m-  description   String?         @db.Text[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  createdAt     DateTime        @default(now())[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+ [m
+   competition Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -1084,26 +1085,26 @@[m [mmodel Award {[m
+ // ============================================================[m
+ [m
+ model Payment {[m
+[31m-  id              String        @id @default(cuid())[m
+[32m+[m[32m  id String @id @default(cuid())[m
+ [m
+[31m-  userId          String[m
+[31m-  competitionId   String[m
+[31m-  registrationId  String?[m
+[32m+[m[32m  userId         String[m
+[32m+[m[32m  competitionId  String[m
+[32m+[m[32m  registrationId String?[m
+ [m
+[31m-  amount          Decimal       @db.Decimal(12, 2)[m
+[31m-  currency        String        @default("IRR")[m
+[32m+[m[32m  amount   Decimal @db.Decimal(12, 2)[m
+[32m+[m[32m  currency String  @default("IRR")[m
+ [m
+[31m-  status          PaymentStatus @default(PENDING)[m
+[32m+[m[32m  status PaymentStatus @default(PENDING)[m
+ [m
+   gateway         String?[m
+[31m-  transactionId   String?       @unique[m
+[32m+[m[32m  transactionId   String? @unique[m
+   authority       String?[m
+   referenceNumber String?[m
+ [m
+[31m-  metadata        Json?[m
+[32m+[m[32m  metadata Json?[m
+ [m
+[31m-  createdAt       DateTime      @default(now())[m
+[31m-  paidAt          DateTime?[m
+[32m+[m[32m  createdAt DateTime  @default(now())[m
+[32m+[m[32m  paidAt    DateTime?[m
+ [m
+   user User @relation(fields: [userId], references: [id])[m
+ [m
+[36m@@ -1121,22 +1122,22 @@[m [mmodel Payment {[m
+ // ============================================================[m
+ [m
+ model Certificate {[m
+[31m-  id               String            @id @default(cuid())[m
+[32m+[m[32m  id String @id @default(cuid())[m
+ [m
+[31m-  userId           String[m
+[31m-  competitionId    String[m
+[32m+[m[32m  userId        String[m
+[32m+[m[32m  competitionId String[m
+ [m
+[31m-  type             CertificateType[m
+[32m+[m[32m  type CertificateType[m
+ [m
+[31m-  verificationCode String            @unique[m
+[32m+[m[32m  verificationCode String @unique[m
+ [m
+[31m-  title            String[m
+[32m+[m[32m  title String[m
+ [m
+[31m-  issuedAt         DateTime          @default(now())[m
+[32m+[m[32m  issuedAt DateTime @default(now())[m
+ [m
+[31m-  status           CertificateStatus @default(ACTIVE)[m
+[32m+[m[32m  status CertificateStatus @default(ACTIVE)[m
+ [m
+[31m-  metadata         Json?[m
+[32m+[m[32m  metadata Json?[m
+ [m
+   user User @relation(fields: [userId], references: [id])[m
+ [m
+[36m@@ -1152,18 +1153,18 @@[m [mmodel Certificate {[m
+ // ============================================================[m
+ [m
+ model Notification {[m
+[31m-  id        String           @id @default(cuid())[m
+[31m-  userId    String[m
+[32m+[m[32m  id     String @id @default(cuid())[m
+[32m+[m[32m  userId String[m
+ [m
+[31m-  type      NotificationType[m
+[32m+[m[32m  type NotificationType[m
+ [m
+[31m-  title     String[m
+[31m-  message   String           @db.Text[m
+[32m+[m[32m  title   String[m
+[32m+[m[32m  message String @db.Text[m
+ [m
+[31m-  data      Json?[m
+[32m+[m[32m  data Json?[m
+ [m
+   readAt    DateTime?[m
+[31m-  createdAt DateTime         @default(now())[m
+[32m+[m[32m  createdAt DateTime  @default(now())[m
+ [m
+   user User @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+ [m
+[36m@@ -1175,19 +1176,19 @@[m [mmodel Notification {[m
+ // ============================================================[m
+ [m
+ model Report {[m
+[31m-  id          String           @id @default(cuid())[m
+[31m-  reporterId  String[m
+[32m+[m[32m  id         String @id @default(cuid())[m
+[32m+[m[32m  reporterId String[m
+ [m
+[31m-  targetType  ReportTargetType[m
+[31m-  targetId    String[m
+[32m+[m[32m  targetType ReportTargetType[m
+[32m+[m[32m  targetId   String[m
+ [m
+   reason      String[m
+[31m-  description String?          @db.Text[m
+[32m+[m[32m  description String? @db.Text[m
+ [m
+[31m-  status      ReportStatus     @default(OPEN)[m
+[32m+[m[32m  status ReportStatus @default(OPEN)[m
+ [m
+[31m-  resolvedAt  DateTime?[m
+[31m-  createdAt   DateTime         @default(now())[m
+[32m+[m[32m  resolvedAt DateTime?[m
+[32m+[m[32m  createdAt  DateTime  @default(now())[m
+ [m
+   reporter User @relation("ReportCreator", fields: [reporterId], references: [id])[m
+ [m
+[36m@@ -1208,23 +1209,23 @@[m [mmodel Report {[m
+ // ============================================================[m
+ [m
+ model AuditLog {[m
+[31m-  id            String      @id @default(cuid())[m
+[32m+[m[32m  id String @id @default(cuid())[m
+ [m
+   userId        String?[m
+   competitionId String?[m
+   submissionId  String?[m
+ [m
+[31m-  action        AuditAction[m
+[32m+[m[32m  action AuditAction[m
+ [m
+[31m-  entityType    String[m
+[31m-  entityId      String[m
+[32m+[m[32m  entityType String[m
+[32m+[m[32m  entityId   String[m
+ [m
+[31m-  metadata      Json?[m
+[32m+[m[32m  metadata Json?[m
+ [m
+[31m-  ipAddress     String?[m
+[31m-  userAgent     String?[m
+[32m+[m[32m  ipAddress String?[m
+[32m+[m[32m  userAgent String?[m
+ [m
+[31m-  createdAt     DateTime    @default(now())[m
+[32m+[m[32m  createdAt DateTime @default(now())[m
+ [m
+   user User? @relation(fields: [userId], references: [id])[m
+ [m
+[36m@@ -1243,10 +1244,34 @@[m [mmodel AuditLog {[m
+ // ============================================================[m
+ [m
+ model SiteSetting {[m
+[31m-  id        String   @id @default(cuid())[m
+[31m-  key       String   @unique[m
+[31m-  value     Json[m
+[32m+[m[32m  id    String @id @default(cuid())[m
+[32m+[m[32m  key   String @unique[m
+[32m+[m[32m  value Json[m
+ [m
+   updatedAt DateTime @updatedAt[m
+ }[m
+ [m
+[32m+[m[32mmodel AgentConversation {[m
+[32m+[m[32m  id        String         @id @default(cuid())[m
+[32m+[m[32m  userId    String[m
+[32m+[m[32m  agentId   String[m
+[32m+[m[32m  title     String         @default("New conversation")[m
+[32m+[m[32m  createdAt DateTime       @default(now())[m
+[32m+[m[32m  updatedAt DateTime       @updatedAt[m
+[32m+[m[32m  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)[m
+[32m+[m[32m  messages  AgentMessage[][m
+[32m+[m
+[32m+[m[32m  @@index([userId, updatedAt])[m
+[32m+[m[32m  @@index([userId, agentId])[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mmodel AgentMessage {[m
+[32m+[m[32m  id             String            @id @default(cuid())[m
+[32m+[m[32m  conversationId String[m
+[32m+[m[32m  role           String[m
+[32m+[m[32m  content        String            @db.Text[m
+[32m+[m[32m  createdAt      DateTime          @default(now())[m
+[32m+[m[32m  conversation   AgentConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)[m
+[32m+[m
+[32m+[m[32m  @@index([conversationId, createdAt])[m
+[32m+[m[32m}[m
